@@ -2,13 +2,13 @@ import { initializeApp } from 'firebase/app';
 import { getDatabase } from 'firebase/database';
 
 const firebaseConfig = {
-  apiKey: 'your-api-key',
-  authDomain: 'your-project.firebaseapp.com',
-  databaseURL: 'https://your-project-default-rtdb.firebaseio.com',
-  projectId: 'your-project',
-  storageBucket: 'your-project.firebasestorage.app',
-  messagingSenderId: 'your-messaging-sender-id',
-  appId: 'your-app-id'
+  apiKey: "AIzaSyCtYKUSaVSQPI-b3vFFIv-m1VTrBDh80As",
+  authDomain: "to-do-zoo.firebaseapp.com",
+  databaseURL: "https://to-do-zoo-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "to-do-zoo",
+  storageBucket: "to-do-zoo.firebasestorage.app",
+  messagingSenderId: "497555183395",
+  appId: "1:497555183395:web:ae770182e3b9ecf9821e96"
 };
 
 const app = initializeApp(firebaseConfig);
