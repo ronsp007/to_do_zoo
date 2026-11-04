@@ -1,5 +1,7 @@
 import styles from './Store.module.css';
 
+import Item from './Item.tsx';
+
 interface animal { 
     id: string;
     imageSource: string;
@@ -7,15 +9,22 @@ interface animal {
 }
 
 interface accessory extends animal {
-    //state
+    //state?
 }
 
 function Store() {
     
   return (
-    <>
-     <p>hi</p>
-    </>
+    <div>
+        <div>
+            <button>Figur</button>
+            <button>Rum</button>
+        </div>
+        <div className={styles.store}>
+            <Item/>
+            <p>hi</p>
+        </div>
+    </div>
   );
 }
 
