@@ -1,8 +1,9 @@
 import styles from './App.module.css';
+import FirebaseExample from './components/FirebaseExample';
+
 
 import { BrowserRouter, Routes, Route, Link } from "react-router"; // Om man importar från react-router, kör npm install react-router i terminal
-
-import FirebaseExample from './components/FirebaseExample';
+import { useState } from 'react';
 
 import Store from './components/Store';
 import Todolist from './components/Todolist';
@@ -10,26 +11,46 @@ import Layout from './components/Layout';
 import Home from './components/Home';
 import Login from './components/Login';
 
+import { MoneyBank, useCurrency } from './components/MoneyBank';
+
+
+
 
 function App() {
+  
+
   return (
     <>
-     <BrowserRouter>
-
-      <Routes>
-        <Route path="/" element ={<Login/>} />
-        <Route element={<Layout/>}>
-          <Route path="/home" element={<Home/>} />"
-          <Route path="/store" element={<Store />} />
-          <Route path="/todo" element={<Todolist />} />
-        </Route>
-      </Routes>
-
-     </BrowserRouter>
-
-
+     <MoneyBank>
+        <MainApp/>
+     </MoneyBank>
     </>
   );
+}
+
+function MainApp() {
+
+  const {currency, setCurrency} = useCurrency();
+  return (
+     <>
+        <div>
+          <p>Money: {currency}</p>
+          {/*<button onClick={() => setCurrency(currency + 1)}> +1 </button> */}
+        </div>
+        
+
+        <BrowserRouter>
+            <Routes>
+              <Route path="/" element ={<Login/>} />
+              <Route element={<Layout/>}>
+                <Route path="/home" element={<Home/>} />"
+                <Route path="/store" element={<Store />} />
+                <Route path="/todo" element={<Todolist />} />
+              </Route>
+            </Routes>
+        </BrowserRouter>
+      </>
+  )
 }
 
 export default App;
