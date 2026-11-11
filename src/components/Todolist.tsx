@@ -27,9 +27,3 @@ function Todolist() {
 
 export default Todolist;
 
-// import Todolist from './components/Todolist';
-
-// <Link to="/todo">Todolist</Link> |{" "}
-// <Route path="/todo" element={<Todolist />} />
-
-// Om man importar från react-router, kör npm install react-router i terminal

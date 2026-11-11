@@ -25,6 +25,7 @@ function Store() {
             <p>hi</p>
         </div>
     </div>
+    
   );
 }
 
