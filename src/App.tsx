@@ -1,23 +1,31 @@
 import styles from './App.module.css';
 
-import { BrowserRouter, Routes, Route, Link } from "react-router";
+import { BrowserRouter, Routes, Route, Link } from "react-router"; // Om man importar från react-router, kör npm install react-router i terminal
 
 import FirebaseExample from './components/FirebaseExample';
 
 import Store from './components/Store';
+import Todolist from './components/Todolist';
+import Layout from './components/Layout';
+import Home from './components/Home';
+
 
 function App() {
   return (
     <>
      <BrowserRouter>
-      <nav>
-        <Link to="/">Store</Link> |{" "}
-      </nav>
 
       <Routes>
-        <Route path="/" element={<Store />} />
+        <Route element={<Layout/>}>
+          <Route path="/" element={<Home/>} />"
+          <Route path="/store" element={<Store />} />
+          <Route path="/todo" element={<Todolist />} />
+        </Route>
       </Routes>
+
      </BrowserRouter>
+
+
     </>
   );
 }
