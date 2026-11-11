@@ -8,6 +8,7 @@ import Store from './components/Store';
 import Todolist from './components/Todolist';
 import Layout from './components/Layout';
 import Home from './components/Home';
+import Login from './components/Login';
 
 
 function App() {
@@ -16,8 +17,9 @@ function App() {
      <BrowserRouter>
 
       <Routes>
+        <Route path="/" element ={<Login/>} />
         <Route element={<Layout/>}>
-          <Route path="/" element={<Home/>} />"
+          <Route path="/home" element={<Home/>} />"
           <Route path="/store" element={<Store />} />
           <Route path="/todo" element={<Todolist />} />
         </Route>
