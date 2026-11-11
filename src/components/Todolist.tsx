@@ -2,24 +2,67 @@ import styles from './Todolist.module.css';
 
 import { useState } from "react";
 
-function addElement() {
-
-    return(
-        <>
-        </>
-    );
-}
 
 function Todolist() {
+
+    const [tasks, setTasks] = useState<string[]>([]);
+    const [newTask, setNewTask] = useState<string>("");
+    console.log(newTask);
+    console.log(tasks);
+
+    
+    function addTask() {
+        if (newTask.trim() !== "") {
+            setTasks(t => [...t, newTask]);
+            setNewTask("");
+        }
+    
+    }
+
+    function deleteTask(index: number) {
+
+        const updatedTasks = tasks.filter((_, i) => i !== index);
+        setTasks(updatedTasks);
+
+    }
 
     return (
         <>
         <div className={styles.mainDiv}>
-            <input onChange={() => addElement()} />
+            
+            <div className={styles.addTaskBar}>
+                <input
+                    className={styles.inputField}
+                    type="text"
+                    placeholder ="Enter a task..."
+                    value={newTask}
+                    onChange={(event) => setNewTask(event.target.value)}/>
+                <button
+                    className={styles.addButton}
+                    onClick={addTask}>
+                    Add
+                </button>
 
-            <li>Dammsug</li>
-            <li>Damma</li>
-            <li>Vattna blommor</li>
+            </div>
+
+            <ul>
+                {tasks.map((task, index) =>
+                    <li className={styles.toDoList} key={index}>
+                        <input
+                            type="checkbox"
+                            className={styles.checkbox}>
+                        </input>
+                        <span className={styles.task}>{task}</span>
+                        <button
+                            className={styles.deleteButton}
+                            onClick={() => deleteTask(index)}>
+                            Delete
+                        </button>
+                    </li>
+                
+                )}
+            </ul>
+
         </div>
         </>
     );
@@ -27,9 +70,4 @@ function Todolist() {
 
 export default Todolist;
 
-// import Todolist from './components/Todolist';
-
-// <Link to="/todo">Todolist</Link> |{" "}
-// <Route path="/todo" element={<Todolist />} />
-
-// Om man importar från react-router, kör npm install react-router i terminal
+//<input onChange={(event) => addTask(event.target.value)} />
