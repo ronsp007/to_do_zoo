@@ -2,7 +2,7 @@ import styles from './NavBar.module.css';
 
 
 import {Link} from 'react-router';
-import homeIcon from './assets/homeIcon.png';
+import homeIcon from './assets/homeIcon.svg';
 
 
 export default function NavBar(){
