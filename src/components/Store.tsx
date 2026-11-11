@@ -1,16 +1,9 @@
 import styles from './Store.module.css';
 
+import clothes from "../data/characterItems.json"
+
 import Item from './Item.tsx';
 
-interface animal { 
-    id: string;
-    imageSource: string;
-    color: string;
-}
-
-interface accessory extends animal {
-    //state?
-}
 
 function Store() {
     
@@ -21,9 +14,11 @@ function Store() {
             <button>Rum</button>
         </div>
         <div className={styles.store}>
-            <Item/>
-            <p>hi</p>
+            {clothes.items.map((item) => (
+                <Item key={item.id} id={item.id} filename={item.filename} />
+            ))}
         </div>
+
     </div>
     
   );
