@@ -1,5 +1,41 @@
-.itembox {
-    border-radius: 20px;
+
+.purchase {
+    background-color: #AEAEED;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+.image {
+    width: 30%;
+    height: auto;
+    padding: 5%;
+    color:rgb(116, 206, 116);
+}
+
+.equipped {
+  border-radius: 20px;
+    border: 3px solid hsl(100, 82%, 40%);
+    width: 90%;
+    margin: 0 auto; 
+    display: flex;
+    direction: ltr;
+    align-items: center;
+  background-color:rgb(188, 255, 188);
+}
+
+.owned {
+  border-radius: 20px;
+    border: 1px solid black;
+    width: 90%;
+    margin: 0 auto; 
+    display: flex;
+    direction: ltr;
+    align-items: center;
+  background-color: rgb(188, 255, 188);
+}
+
+.notOwned {
+  border-radius: 20px;
     border: 1px solid black;
     width: 90%;
     margin: 0 auto; 
@@ -8,11 +44,3 @@
     align-items: center;
 }
 
-.purchase {
-    background-color: #AEAEED;
-    border-radius: 15px;
-}
-
-.image {
-  
-}

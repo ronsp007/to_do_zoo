@@ -12,6 +12,7 @@ import Home from './components/Home';
 import Login from './components/Login';
 
 import { MoneyBank, useCurrency } from './components/MoneyBank';
+import { PlayerProvider } from './components/PlayerContext';
 
 
 
@@ -22,7 +23,9 @@ function App() {
   return (
     <>
      <MoneyBank>
-        <MainApp/>
+        <PlayerProvider>
+          <MainApp/>
+        </PlayerProvider>  
      </MoneyBank>
     </>
   );
