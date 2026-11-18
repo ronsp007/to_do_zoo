@@ -1,0 +1,185 @@
+body {
+  margin: 0;
+  background-color: #c5dded;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: 16px;
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  box-sizing: border-box;
+  width: 90vw;
+  max-width: 420px;
+  height: 66dvh;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: white;
+}
+
+.display {
+  font-size: min(13.5vw, 4rem);
+  font-family: monospace;
+  font-weight: bold;
+  color: hsl(0, 0%, 30%);
+  padding: 30px 18px;
+  border: 2px solid hsl(0, 0%, 30%);
+  border-radius: 10px;
+}
+
+.points {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.controls button {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 10px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.5s ease;
+}
+
+.startButton {
+  background-color: hsl(115, 100%, 40%);
+}
+
+.stopButton {
+  background-color: hsl(10, 90%, 50%);
+}
+
+.resetButton {
+  background-color: hsl(205, 90%, 60%);
+}
+
+.points {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: hsl(0, 0%, 30%);
+}
+
+.watchTypeSelector {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.watchTypeButton {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 10px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: black;
+  background-color: #e3e3e3; /* ljusare = ej vald */
+  transition: background-color 0.3s ease;
+  max-width: 30dvw;
+}
+
+.watchTypeButton.selected {
+  background-color: #aeaeed; /* mörkare = vald */
+}
+
+.focusButton {
+  font-size: 2rem;
+  padding: 10px 50px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: black;
+  background-color: #aeaeed;
+  min-width: 60dvw;
+}
+
+.timerTimeButtons {
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 10px 5px;
+  border-radius: 10px;
+  background-color: #aeaeed;
+}
+
+.timerHeader {
+  font-size: 2rem;
+  font-family: sans-serif;
+  padding: 10px 5px;
+  border-radius: 10px;
+  color: black;
+}
+
+.topBar {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.timerHeader {
+  margin: 0;
+}
+
+.displayInputs {
+  display: flex;
+  align-items: center;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeInputs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.timeInputs input {
+  width: 2rem;
+  min-width: 0;
+  font-size: 1rem;
+  text-align: center;
+  border: none;
+  outline: none;
+  background-color: #e3e3e3;
+  color: black;
+  align-items: center;
+}
+
+.timeSeparator {
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: bold;
+  color: hsl(0, 0%, 30%);
+  padding-bottom: 0.15em;
+}
