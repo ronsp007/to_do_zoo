@@ -6,6 +6,8 @@ import { useCurrency } from "./MoneyBank";
 
 
 function Timer() {
+  const [newPoints, setNewPoints] =useState(0);
+  const [isOpen, setIsOpen] = useState(false);
   const { setCurrency } = useCurrency();
   const [isRunning, setIsRunning] = useState(false); //Är timern igång eller inte
   const [elapsedTime, setElapsedTime] = useState(0); //Tid som gått sedan timern startades
@@ -34,6 +36,8 @@ function Timer() {
           setPoints((prevPoints) => prevPoints + earned);
           setCurrency((prev) => prev + earned);
           setElapsedTime(0);
+          setNewPoints(earned);
+          setIsOpen(true);
         }
       }, 10);
     }
@@ -75,6 +79,7 @@ function Timer() {
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
           setCurrency((prev) => prev + earned);
+          setNewPoints(earned);
     }
     setElapsedTime(0);
   }
@@ -118,8 +123,11 @@ function Timer() {
     }
     if (isRunning) {
       stop();
+      setIsOpen(true);
     } else {
       start();
+      setIsOpen(false);
+      setNewPoints(0);
     }
   }
   const totalseconds = Math.floor(countdownTime / 1000);
@@ -144,6 +152,11 @@ function Timer() {
       <main className={styles.container}>
         <section className={styles.timer}>
           <h1 className={styles.timerHeader}>Timer</h1>
+
+          {/*Popup for currency earned*/}
+          <div className ={styles.pointsPopup}> 
+            {isOpen && (<div>You made {newPoints} gold coins!</div>)}
+          </div>
 
           {/*Klockan där tiden visas*/}
           <section className={styles.display}>
@@ -191,7 +204,7 @@ function Timer() {
           {/*Knappar för att ändra timertyp, upp eller ner*/}
           <nav className={styles.watchTypeSelector}>
             <button
-              onClick={() => setWatchType('countUp')}
+              onClick={() => {setWatchType('countUp'); setIsOpen(false);}}
               className={`${styles.watchTypeButton} ${
                 watchType === 'countUp' ? styles.selected : ''
               }`}
@@ -202,6 +215,8 @@ function Timer() {
               onClick={() => {
                 setWatchType('countDown');
                 setCountdownTime(0);
+                setIsOpen(false);
+                
               }}
               className={`${styles.watchTypeButton} ${
                 watchType === 'countDown' ? styles.selected : ''
@@ -211,7 +226,7 @@ function Timer() {
             </button>
           </nav>
 
-          
+
 
         </section>
 

@@ -115,6 +115,7 @@ body {
   color: black;
   background-color: #aeaeed;
   min-width: 60dvw;
+  max-width: 420px;
 }
 
 .timerTimeButtons {
@@ -183,4 +184,9 @@ body {
   font-weight: bold;
   color: hsl(0, 0%, 30%);
   padding-bottom: 0.15em;
+}
+
+.pointsPopup{
+  color: black;
+  font-size: 1.5rem;;
 }
