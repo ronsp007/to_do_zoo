@@ -13,6 +13,7 @@ import Login from './components/Login';
 
 import { MoneyBank, useCurrency } from './components/MoneyBank';
 import { PlayerProvider } from './components/PlayerContext';
+import { usePlayer } from './components/PlayerContext.tsx';
 
 
 
@@ -32,11 +33,13 @@ function App() {
 }
 
 function MainApp() {
+  const { player } = usePlayer();
 
   const {currency, setCurrency} = useCurrency();
   return (
      <>
         <div>
+          <h2>Pengar: {player.coins}</h2>
           <p>Money: {currency}</p>
           {/*<button onClick={() => setCurrency(currency + 1)}> +1 </button> */}
         </div>
