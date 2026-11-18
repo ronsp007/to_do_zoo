@@ -9,7 +9,10 @@ import Store from './components/Store';
 import Todolist from './components/Todolist';
 import Layout from './components/Layout';
 import Home from './components/Home';
-import Login from './components/Login';
+import StartPage from './components/Login';
+import Register from './components/Signup/Auth_signup_password.tsx';
+import Login from './components/Signup/Auth_signin_password.tsx';
+import Timer from './components/Timer';
 
 import { MoneyBank, useCurrency } from './components/MoneyBank';
 import { PlayerProvider } from './components/PlayerContext';
@@ -35,23 +38,27 @@ function App() {
 function MainApp() {
   const { player } = usePlayer();
 
-  const {currency, setCurrency} = useCurrency();
+  //const {currency, setCurrency} = useCurrency();
+
   return (
      <>
-        <div>
+        <div> {/*Vi behöver flytta på den här så att den inte är på inloggsidan */}
           <h2>Pengar: {player.coins}</h2>
-          <p>Money: {currency}</p>
-          {/*<button onClick={() => setCurrency(currency + 1)}> +1 </button> */}
+          {/*<p>Money: {currency}</p> */}
         </div>
         
 
         <BrowserRouter>
             <Routes>
-              <Route path="/" element ={<Login/>} />
+              <Route path="/" element ={<StartPage/>} />
+              <Route path="/login" element={<Login/>} />
+              <Route path="/register" element={<Register/>} />
+
               <Route element={<Layout/>}>
-                <Route path="/home" element={<Home/>} />"
+                <Route path="/home" element={<Home/>} />
                 <Route path="/store" element={<Store />} />
                 <Route path="/todo" element={<Todolist />} />
+                <Route path="/timer" element={<Timer />} />
               </Route>
             </Routes>
         </BrowserRouter>
