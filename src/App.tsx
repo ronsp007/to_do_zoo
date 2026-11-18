@@ -10,6 +10,7 @@ import Todolist from './components/Todolist';
 import Layout from './components/Layout';
 import Home from './components/Home';
 import Login from './components/Login';
+import Timer from './components/Timer';
 
 import { MoneyBank, useCurrency } from './components/MoneyBank';
 import { PlayerProvider } from './components/PlayerContext';
@@ -52,6 +53,7 @@ function MainApp() {
                 <Route path="/home" element={<Home/>} />"
                 <Route path="/store" element={<Store />} />
                 <Route path="/todo" element={<Todolist />} />
+                <Route path="/timer" element={<Timer />} />
               </Route>
             </Routes>
         </BrowserRouter>

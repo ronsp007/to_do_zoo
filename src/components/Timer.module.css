@@ -8,10 +8,11 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100dvh;
+  min-height: 93dvh;
   box-sizing: border-box;
   padding: 0 10px;
   gap: 16px;
+  padding-bottom: 10px;
 }
 
 .timer {

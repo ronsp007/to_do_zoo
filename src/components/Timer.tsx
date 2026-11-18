@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 
 import styles from './Timer.module.css';
 
+import { useCurrency } from "./MoneyBank";
+
+
 function Timer() {
+  const { setCurrency } = useCurrency();
   const [isRunning, setIsRunning] = useState(false); //Är timern igång eller inte
   const [elapsedTime, setElapsedTime] = useState(0); //Tid som gått sedan timern startades
   const intervalIdRef = useRef<number | null>(null); //Referens till intervallet som körs för att uppdatera tiden
@@ -19,11 +23,16 @@ function Timer() {
     }
     if (isRunning) {
       intervalIdRef.current = setInterval(() => {
-        setElapsedTime(Date.now() - startTimeRef.current);
+        const elapsed = Date.now() - startTimeRef.current;
+        setElapsedTime(elapsed);
 
         if (watchType === 'countDown' && elapsedTime >= countdownTime) {
+          
           setIsRunning(false);
-          setPoints((prevPoints) => prevPoints + Math.floor(elapsedTime / 1000));
+
+          const earned = Math.floor(elapsedTime / 1000);
+          setPoints((prevPoints) => prevPoints + earned);
+          setCurrency((prev) => prev + earned);
           setElapsedTime(0);
         }
       }, 10);
@@ -34,7 +43,7 @@ function Timer() {
         clearInterval(intervalIdRef.current);
       }
     };
-  }, [isRunning, watchType, countdownTime, elapsedTime]);
+  }, [isRunning, watchType, countdownTime, elapsedTime, setCurrency]);
 
   function start() {
     {
@@ -63,7 +72,9 @@ function Timer() {
     }
     setIsRunning(false);
     if (watchType === 'countUp') {
-      setPoints((prevPoints) => prevPoints + Math.floor(elapsedTime / 1000));
+          const earned = Math.floor(elapsedTime / 1000);
+          setPoints((prevPoints) => prevPoints + earned);
+          setCurrency((prev) => prev + earned);
     }
     setElapsedTime(0);
   }
@@ -199,6 +210,9 @@ function Timer() {
               Count down
             </button>
           </nav>
+
+          
+
         </section>
 
         {/*Foucus knappen*/}
