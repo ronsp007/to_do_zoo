@@ -20,6 +20,7 @@
 
 .inputField {
   font-size: 100%;
+  color: black;
 }
 
 .addTaskBar {
@@ -32,10 +33,19 @@
   flex-direction: row;
   height: 50px;
   align-items: center;
+  color: black;
+
 }
+
+
 
 .checkbox {
   padding: 25px;
+  color: black;
+}
+
+.checkbox:checked {
+  text-decoration: line-through;
 }
 
 .task {

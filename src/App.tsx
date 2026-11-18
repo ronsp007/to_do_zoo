@@ -12,6 +12,7 @@ import Home from './components/Home';
 import StartPage from './components/Login';
 import Register from './components/Signup/Auth_signup_password.tsx';
 import Login from './components/Signup/Auth_signin_password.tsx';
+import Timer from './components/Timer';
 
 import { MoneyBank, useCurrency } from './components/MoneyBank';
 import { PlayerProvider } from './components/PlayerContext';
@@ -57,6 +58,7 @@ function MainApp() {
                 <Route path="/home" element={<Home/>} />
                 <Route path="/store" element={<Store />} />
                 <Route path="/todo" element={<Todolist />} />
+                <Route path="/timer" element={<Timer />} />
               </Route>
             </Routes>
         </BrowserRouter>
