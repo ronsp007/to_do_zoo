@@ -1,6 +1,49 @@
-.itembox {
+
+.purchase {
+    background-color: #AEAEED;
+    border-radius: 15px;
+    margin: 20px;
+    border: 0;
+    padding: 10px;
+}
+
+.image {
+    width: 30%;
+    height: auto;
+    padding: 5%;
+    color:rgb(116, 206, 116);
+}
+
+.equipped {
     border-radius: 20px;
-    border: 1px solid black;
+    border: 3px solid rgb(0, 225, 30);
+    width: 90%;
+    margin: 0 auto; 
+    display: flex;
+    direction: ltr;
+    align-items: center;
+    background-color:rgb(188, 255, 188);
+}
+
+.equipped button {
+    background-color:#4141d9;
+    color: white;
+}
+
+.owned {
+    border-radius: 20px;
+    border: 3px solid rgb(215, 215, 215);
+    width: 90%;
+    margin: 0 auto; 
+    display: flex;
+    direction: ltr;
+    align-items: center;
+    background-color: rgb(188, 255, 188);
+}
+
+.notOwned {
+    border-radius: 20px;
+    border: 3px solid rgb(215, 215, 215);
     width: 90%;
     margin: 0 auto; 
     display: flex;
@@ -8,11 +51,3 @@
     align-items: center;
 }
 
-.purchase {
-    background-color: #AEAEED;
-    border-radius: 15px;
-}
-
-.image {
-  
-}

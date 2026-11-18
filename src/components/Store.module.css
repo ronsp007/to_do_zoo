@@ -1,3 +1,7 @@
+body {
+    background-color: rgb(197, 221, 237);
+}
+
 .store {
     background-color: white;
     width: 90%;
@@ -9,11 +13,7 @@
     
 }
 
-body {
-    background-color: rgb(197, 221, 237);
-}
-
-button {
+.storecategory button {
     background-color: white;
     border: 0;
     width: 45%;
@@ -21,4 +21,25 @@ button {
     border-top-right-radius: 20px;
     padding: 10px;
     margin-top: 15%;
+}
+
+.accessorycategory {
+    background-color: white;
+    width: 90%;
+    margin: 0 auto; 
+    display: flex;
+    gap: 8px; 
+    padding: 10px;
+}
+
+.accessorycategory button {
+    background-color:#AEAEED;
+    border: 0;
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.accessorycategory button.active {
+    background-color:#4141d9;
+    color: white;
 }

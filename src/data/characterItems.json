@@ -1,22 +1,26 @@
-{
-    "items": [
+[
         {
             "id": 1,
-            "filename": "frog.svg",
+            "filename": "crown.svg",
             "type":"hat",
             "price":100
         },
         {
             "id": 2,
             "filename": "frog.svg",
-            "type":"hat",
+            "type":"animal",
             "price":50
         },
         {
             "id": 3,
-            "filename": "frog.svg",
+            "filename": "tophat.svg",
+            "type":"hat",
+            "price":50
+        },
+        {
+            "id": 4,
+            "filename": "santahat.svg",
             "type":"hat",
             "price":50
         }
     ]
-}
