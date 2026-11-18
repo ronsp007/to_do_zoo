@@ -1,11 +1,17 @@
+
 import styles from './Todolist.module.css';
 
 import { useState } from "react";
 
+interface Task {
+  id: number; 
+  label: string;
+  done: boolean;
+}
 
 function Todolist() {
 
-    const [tasks, setTasks] = useState<string[]>([]);
+    const [tasks, setTasks] = useState<Task[]>([]);
     const [newTask, setNewTask] = useState<string>("");
     console.log(newTask);
     console.log(tasks);
@@ -13,17 +19,28 @@ function Todolist() {
     
     function addTask() {
         if (newTask.trim() !== "") {
-            setTasks(t => [...t, newTask]);
+           const task: Task = {
+            id: Date.now(),
+            label: newTask,
+            done: false
+           };
+            
+            setTasks(t => [...t, task]);
             setNewTask("");
         }
-    
     }
 
     function deleteTask(index: number) {
 
-        const updatedTasks = tasks.filter((_, i) => i !== index);
-        setTasks(updatedTasks);
+        setTasks(tasks.filter(task => task.id !== index));
+    }
 
+    function checkedTask(index: number) {
+        setTasks(tasks.map(task => 
+            task.id === index
+            ? {...task, done: !task.done}
+            : task
+        ));
     }
 
     return (
@@ -46,16 +63,30 @@ function Todolist() {
             </div>
 
             <ul>
-                {tasks.map((task, index) =>
-                    <li className={styles.toDoList} key={index}>
+                {tasks.map((task) =>
+                    <li className={styles.toDoList} key={task.id}>
                         <input
                             type="checkbox"
-                            className={styles.checkbox}>
+                            className={styles.checkbox}
+                            checked={task.done}
+                            onChange={() => checkedTask(task.id)}>
                         </input>
-                        <span className={styles.task}>{task}</span>
+                        <span className={styles.task}
+                            style={{
+                                textDecoration: task.done
+                                ? "line-through"
+                                : "none",
+
+                                color: task.done
+                                ? "gray"
+                                : "black"
+                            }}
+                        
+                        >{task.label}
+                        </span>
                         <button
                             className={styles.deleteButton}
-                            onClick={() => deleteTask(index)}>
+                            onClick={() => deleteTask(task.id)}>
                             Delete
                         </button>
                     </li>
@@ -69,5 +100,3 @@ function Todolist() {
 }
 
 export default Todolist;
-
-//<input onChange={(event) => addTask(event.target.value)} />
