@@ -2,36 +2,64 @@ import styles from './Item.module.css';
 import { usePlayer } from './PlayerContext';
 import type { CharacterItem } from '../types/CharacterItem';
 
-//import { useState } from 'react';
+import React from 'react';
 
 interface ItemProps {
     item: CharacterItem;
 }
 
+type SvgComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
+
+const svgComponents = import.meta.glob(
+        "./assets/*.svg",
+        {
+            eager: true,
+            query: "?react",
+            import: "default",
+        }
+    );
+
 function Item( {item}: ItemProps ) {
-    const { player, buyItem, equipItem } = usePlayer();
+    const { player, buyItem, equipItem, setItemColor } = usePlayer();
     const owned = player.ownedItems.includes(item.id);
-    const equipped = player.equipped[item.type] === (item.id);
-        
+    const equipped = player.equipped[item.type].itemId === (item.id);
+    const itemColor = player.equipped[item.type].color;
+
+    const SvgComponent = svgComponents["./assets/"+item.filename] as SvgComponentType;
+
+    console.log(Object.keys(SvgComponent));
+    console.log(Object.keys(svgComponents));
+    console.log(item.filename); 
+    console.log(SvgComponent);
+
     return (
         <div>
-            
             {owned ? (
                 equipped ? (
-                    <div className={styles.equipped}>
-                    <img src={'/svg/' + item.filename} alt={item.type} className={styles.image}/>
+                <div className={styles.equipped}>
+                    <SvgComponent className={styles.image} style={{color: itemColor}}/>
+                    <div className={styles.colorbuttons}>
+                        {item.colors.map((color) => (
+                            <button
+                                key={color}
+                                className={itemColor === color ? styles.active : ""}
+                                style={{ background: color }}
+                                onClick={() => setItemColor(item.type, color)}
+                            />
+                        ))}
+                    </div>
                     <button className={styles.purchase}>Equipped!</button>
                 </div>
                 ) : (
-                    <div className={styles.owned}>
-                    <img src={'/svg/' + item.filename} alt={item.type} className={styles.image}/>
+                <div className={styles.owned}>
+                    <SvgComponent className={styles.image} style={{color: item.colors[0]}}/>
                     <button onClick={() => equipItem(item.id, item.type)} className={styles.purchase}>Equip</button>
                 </div>
                 )
                 
             ) : (
                 <div className={styles.notOwned}>
-                    <img src={'/svg/' + item.filename} alt={item.type} className={styles.image}/>
+                    <SvgComponent className={styles.image} style={{color: item.colors[0]}}/>
                     <button onClick={() => buyItem(item.id, item.price)} className={styles.purchase}>Köp för {item.price} pengar</button>
                 </div>
             )

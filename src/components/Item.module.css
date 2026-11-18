@@ -8,10 +8,9 @@
 }
 
 .image {
-    width: 30%;
+    width: 100px;
     height: auto;
     padding: 5%;
-    color:rgb(116, 206, 116);
 }
 
 .equipped {
@@ -51,3 +50,18 @@
     align-items: center;
 }
 
+.colorbuttons {
+  display: flex;
+}
+
+.colorbuttons button {
+  padding: 20px;
+  border-radius: 20px;
+  margin: 5px;
+  border: 0;
+  border: 3px solid rgb(255, 255, 255);
+}
+
+.colorbuttons button.active {
+  border: 3px solid rgb(0, 225, 30);
+}

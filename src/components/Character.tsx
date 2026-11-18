@@ -5,19 +5,34 @@ import { usePlayer } from './PlayerContext';
 //import type { CharacterItem } from '../types/CharacterItem';
 
 
+type SvgComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
+
+const svgComponents = import.meta.glob(
+        "./assets/*.svg",
+        {
+            eager: true,
+            query: "?react",
+            import: "default",
+        }
+    );
 
 export default function Character({}) {
     const {player} = usePlayer();
-    const hat = items.find(item => item.id === player.equipped.hat);
-    const animal = items.find(item => item.id === player.equipped.animal);
+    const hat = items.find(item => item.id === player.equipped.hat.itemId);
+    const animal = items.find(item => item.id === player.equipped.animal.itemId);
+    const hatColor = player.equipped.hat.color;
+    const animalColor = player.equipped.animal.color;
+
+    const SvgComponentHat = hat ? svgComponents["./assets/"+ hat.filename ] as SvgComponentType : null;
+    const SvgComponentAnimal = animal ? svgComponents["./assets/"+ animal.filename ] as SvgComponentType : null;
     
     return (
         <div className="character">
-            {hat &&
-            <img src={'/svg/' + hat.filename} alt="hat" className={styles.hat}/>
+            {SvgComponentHat &&
+            <SvgComponentHat className={styles.hat} style={{ color: hatColor }}/>
             }
-            {animal &&
-            <img src={'/svg/' + animal.filename} alt="animal" className={styles.animal}/>
+            {SvgComponentAnimal &&
+            <SvgComponentAnimal className={styles.animal} style={{ color: animalColor }}/>
             }
             
         </div>

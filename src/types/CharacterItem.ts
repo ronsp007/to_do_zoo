@@ -5,4 +5,5 @@ export interface CharacterItem {
     filename: string;
     type: ItemType;
     price: number;
+    colors: string[];
 }
