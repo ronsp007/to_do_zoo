@@ -23,7 +23,7 @@
       }
 
       .cls-4 {
-        fill: #c5dded;
+        fill: currentColor;
       }
 
       .cls-5 {

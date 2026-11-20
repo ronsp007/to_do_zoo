@@ -37,14 +37,14 @@ function Item( {item}: ItemProps ) {
             {owned ? (
                 equipped ? (
                 <div className={styles.equipped}>
-                    <SvgComponent className={styles.image} style={{color: itemColor}}/>
+                    <SvgComponent className={styles.image} style={{color: item.colors[itemColor]}}/>
                     <div className={styles.colorbuttons}>
-                        {item.colors.map((color) => (
+                        {item.colors.map((color, index) => (
                             <button
                                 key={color}
-                                className={itemColor === color ? styles.active : ""}
+                                className={item.colors[itemColor] === color ? styles.active : ""}
                                 style={{ background: color }}
-                                onClick={() => setItemColor(item.type, color)}
+                                onClick={() => setItemColor(item.type, index)}
                             />
                         ))}
                     </div>

@@ -4,7 +4,7 @@ import type { ItemType } from "../types/CharacterItem";
 type EquippedItems = { 
     [K in ItemType] : {
         itemId: number | null;
-        color: string;
+        color: number;
     };
 };
 
@@ -18,13 +18,13 @@ type PlayerContextType = {
     player: Player;
     buyItem: (itemId: number, price: number) => void;
     equipItem: (itemId: number, type: keyof EquippedItems) => void;
-    setItemColor: ( type: keyof EquippedItems, color: string ) => void
+    setItemColor: ( type: keyof EquippedItems, color: number ) => void
 };
 
 const PlayerContext = createContext<PlayerContextType | null>(null);
 
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
-    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2], equipped: {hat: {itemId: null, color: "#000000"}, shoes:{itemId: null, color: "#000000"}, animal: {itemId: 2, color: "#000000"}},});
+    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2], equipped: {hat: {itemId: null, color: 0}, shoes:{itemId: null, color: 0}, animal: {itemId: 2, color: 0}},});
 
     function buyItem( itemId: number, price: number) {
         setPlayer((prev) => ({
@@ -41,7 +41,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         }));
     }
 
-    function setItemColor( type: keyof EquippedItems, color: string ) {
+    function setItemColor( type: keyof EquippedItems, color: number ) {
         setPlayer((prev) => ({
             ...prev,
             equipped: {...prev.equipped, [type]: {...prev.equipped[type], color}}

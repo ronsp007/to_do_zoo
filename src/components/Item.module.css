@@ -2,14 +2,15 @@
 .purchase {
     background-color: #AEAEED;
     border-radius: 15px;
-    margin: 20px;
+    margin: 10px;
     border: 0;
     padding: 10px;
+    margin-left: auto;
 }
 
 .image {
-    width: 100px;
-    height: auto;
+    width: 60px;
+    height: 60px;
     padding: 5%;
 }
 
@@ -51,11 +52,13 @@
 }
 
 .colorbuttons {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
 }
 
 .colorbuttons button {
-  padding: 20px;
+  padding: 15px;
   border-radius: 20px;
   margin: 5px;
   border: 0;

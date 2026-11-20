@@ -20,8 +20,8 @@ export default function Character({}) {
     const {player} = usePlayer();
     const hat = items.find(item => item.id === player.equipped.hat.itemId);
     const animal = items.find(item => item.id === player.equipped.animal.itemId);
-    const hatColor = player.equipped.hat.color;
-    const animalColor = player.equipped.animal.color;
+    const hatColor = hat ? hat.colors[player.equipped.hat.color] : "#0000000";
+    const animalColor = animal ? animal.colors[player.equipped.animal.color] : "#0000000";
 
     const SvgComponentHat = hat ? svgComponents["./assets/"+ hat.filename ] as SvgComponentType : null;
     const SvgComponentAnimal = animal ? svgComponents["./assets/"+ animal.filename ] as SvgComponentType : null;
