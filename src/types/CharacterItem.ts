@@ -1,4 +1,4 @@
-export type ItemType = | "animal" | "hat" | "shoes";
+export type ItemType = | "animal" | "hat" | "necklace";
 
 export interface CharacterItem {
     id: number;

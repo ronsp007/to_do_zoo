@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import type { ItemType } from "../types/CharacterItem";
 
+// creates type EquippedItems, K is type of item like hat etc, color is stored as an index
 type EquippedItems = { 
     [K in ItemType] : {
         itemId: number | null;
@@ -8,24 +9,28 @@ type EquippedItems = {
     };
 };
 
+// creates type Player
 type Player = {
     coins: number;
     ownedItems: number[];
     equipped: EquippedItems;
 };
 
+// creates type PlayerContextType containing Player and its functions
 type PlayerContextType = {
     player: Player;
     buyItem: (itemId: number, price: number) => void;
-    equipItem: (itemId: number, type: keyof EquippedItems) => void;
+    equipItem: (itemId: number | null, type: keyof EquippedItems) => void;
     setItemColor: ( type: keyof EquippedItems, color: number ) => void
 };
 
 const PlayerContext = createContext<PlayerContextType | null>(null);
 
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
-    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2], equipped: {hat: {itemId: null, color: 0}, shoes:{itemId: null, color: 0}, animal: {itemId: 2, color: 0}},});
+    // sets the start values of player
+    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2], equipped: {hat: {itemId: null, color: 0}, necklace:{itemId: null, color: 0}, animal: {itemId: 2, color: 0}},});
 
+    // for buying an item
     function buyItem( itemId: number, price: number) {
         setPlayer((prev) => ({
             ...prev, 
@@ -34,13 +39,15 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         }));
     }
 
-    function equipItem( itemId: number, type: keyof EquippedItems) {
+    // for equipping an item
+    function equipItem( itemId: number | null, type: keyof EquippedItems) {
         setPlayer((prev) => ({
             ...prev,
-            equipped: {...prev.equipped, [type]: {...prev.equipped[type],itemId}},
+            equipped: {...prev.equipped, [type]: {...prev.equipped[type],itemId, color: 0}},
         }));
     }
 
+    // for setting the color of an item
     function setItemColor( type: keyof EquippedItems, color: number ) {
         setPlayer((prev) => ({
             ...prev,
@@ -48,6 +55,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         }))
     }
 
+    // makes context available to other components inside provider
     return (
         <PlayerContext.Provider value={{ player, buyItem, equipItem, setItemColor }}>
             {children}
@@ -55,6 +63,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     );
 }
 
+// custom React hook that gives components easy access to PlayerContext
 export function usePlayer() {
     const context = useContext(PlayerContext);
     if(!context) {

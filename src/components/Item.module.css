@@ -6,6 +6,7 @@
     border: 0;
     padding: 10px;
     margin-left: auto;
+    margin-right: 20px;
 }
 
 .image {
@@ -14,14 +15,18 @@
     padding: 5%;
 }
 
-.equipped {
+.itembox {
     border-radius: 20px;
-    border: 3px solid rgb(0, 225, 30);
     width: 90%;
     margin: 0 auto; 
     display: flex;
     direction: ltr;
     align-items: center;
+    margin-bottom: 5px;
+}
+
+.equipped {
+    border: 3px solid rgb(0, 225, 30);  
     background-color:rgb(188, 255, 188);
 }
 
@@ -31,24 +36,12 @@
 }
 
 .owned {
-    border-radius: 20px;
     border: 3px solid rgb(215, 215, 215);
-    width: 90%;
-    margin: 0 auto; 
-    display: flex;
-    direction: ltr;
-    align-items: center;
     background-color: rgb(188, 255, 188);
 }
 
 .notOwned {
-    border-radius: 20px;
     border: 3px solid rgb(215, 215, 215);
-    width: 90%;
-    margin: 0 auto; 
-    display: flex;
-    direction: ltr;
-    align-items: center;
 }
 
 .colorbuttons {

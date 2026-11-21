@@ -1,47 +1,54 @@
 import styles from './Store.module.css';
-
 import items from "../data/characterItems.json"
-
 import Item from './Item.tsx';
-import { usePlayer } from './PlayerContext.tsx';
 import type { CharacterItem } from '../types/CharacterItem.ts';
+import type { ItemType } from "../types/CharacterItem";
+import { usePlayer } from './PlayerContext';
 import { useState } from 'react';
 
-function Store() {
-    const { player } = usePlayer();
-    const typedItems = items as CharacterItem[];
+// for mapping buttons displaying category
+const categoryLabels: Record<ItemType, string> = {
+    animal: "Djur",
+    hat: "Hattar", 
+    necklace: "Halsband"
+};
 
-    const [selectedCategory, setSelectedCategory] = useState("hat");
+// for displaying the store page
+function Store() {
+    const { equipItem } = usePlayer();
+    // for accessing properties of items
+    const typedItems = items as CharacterItem[];
+    // sets which category is displayed first and filters items
+    const [selectedCategory, setSelectedCategory] = useState<ItemType>("animal");
     const filteredItems = typedItems.filter(
         item => item.type === selectedCategory
     );
     
   return (
     <div>
-        <div className={styles.storecategory}>
+        {/*<div className={styles.storecategory}>
             <button>Figur</button>
             <button>Rum</button>
-        </div>
+        </div>*/}
         <div className={styles.store}>
             <div className={styles.accessorycategory}>
-                <button 
-                    className={selectedCategory === "hat" ? styles.active : ""}
-                    onClick={() => setSelectedCategory("hat")}>
-                    Hattar
-                </button>
-                <button 
-                    className={selectedCategory === "animal" ? styles.active : ""}
-                    onClick={() => setSelectedCategory("animal")}>
-                    Djur
-                </button>
+                {/* goes through categories and displays buttons at the top */}
+                {(Object.keys(categoryLabels) as ItemType[]).map((category) => (
+                    <button
+                        key={category}
+                        className={selectedCategory === category ? styles.active : ""}
+                        onClick={() => setSelectedCategory(category)}
+                    >{categoryLabels[category]}</button>
+                ))}
             </div>
+            {/* displays all items of selected type */}
             {filteredItems.map((item) => (
                 <Item key={item.id} item={item}/>
             ))}
+            {/* for removing an item */}
+            {selectedCategory !== "animal" && (<button onClick={() => equipItem(null, selectedCategory)}>Remove</button>)}
         </div>
-
-    </div>
-    
+    </div>   
   );
 }
 

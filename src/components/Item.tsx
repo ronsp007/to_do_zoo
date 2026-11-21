@@ -1,15 +1,17 @@
 import styles from './Item.module.css';
 import { usePlayer } from './PlayerContext';
 import type { CharacterItem } from '../types/CharacterItem';
-
 import React from 'react';
 
+// creates interface for item props
 interface ItemProps {
     item: CharacterItem;
 }
 
+// used for setting type to svg element
 type SvgComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
+// imports the images as svg elements, for allowing recoloring
 const svgComponents = import.meta.glob(
         "./assets/*.svg",
         {
@@ -19,25 +21,35 @@ const svgComponents = import.meta.glob(
         }
     );
 
+// for displaying an item in the store
 function Item( {item}: ItemProps ) {
     const { player, buyItem, equipItem, setItemColor } = usePlayer();
+    // checks if item is owned
     const owned = player.ownedItems.includes(item.id);
+    // checks if item is equipped and the color
     const equipped = player.equipped[item.type].itemId === (item.id);
     const itemColor = player.equipped[item.type].color;
 
+    // imports the image as an svg component
     const SvgComponent = svgComponents["./assets/"+item.filename] as SvgComponentType;
 
-    console.log(Object.keys(SvgComponent));
-    console.log(Object.keys(svgComponents));
-    console.log(item.filename); 
-    console.log(SvgComponent);
+    // for extending class in css
+    const stateClass = 
+        !owned ? styles.notOwned :
+        equipped ? styles.equipped :
+        styles.owned;
 
     return (
         <div>
-            {owned ? (
-                equipped ? (
-                <div className={styles.equipped}>
+            {/* extends css class to avoid repetition and renders elements conditionally */}
+            <div className={`${styles.itembox} ${stateClass}`}>
+                {!equipped ? (
+                    <SvgComponent className={styles.image} style={{color: item.colors[0]}}/>
+                ) : (
                     <SvgComponent className={styles.image} style={{color: item.colors[itemColor]}}/>
+                )}
+                
+                {equipped && (
                     <div className={styles.colorbuttons}>
                         {item.colors.map((color, index) => (
                             <button
@@ -48,22 +60,21 @@ function Item( {item}: ItemProps ) {
                             />
                         ))}
                     </div>
+                )}
+                {!owned ? (
+                    <button
+                        onClick={() => buyItem(item.id, item.price)}
+                        className={styles.purchase}
+                    >Köp för {item.price} pengar</button>
+                ) : equipped ? (
                     <button className={styles.purchase}>Equipped!</button>
-                </div>
                 ) : (
-                <div className={styles.owned}>
-                    <SvgComponent className={styles.image} style={{color: item.colors[0]}}/>
-                    <button onClick={() => equipItem(item.id, item.type)} className={styles.purchase}>Equip</button>
-                </div>
-                )
-                
-            ) : (
-                <div className={styles.notOwned}>
-                    <SvgComponent className={styles.image} style={{color: item.colors[0]}}/>
-                    <button onClick={() => buyItem(item.id, item.price)} className={styles.purchase}>Köp för {item.price} pengar</button>
-                </div>
-            )
-            }
+                    <button 
+                        onClick={() => equipItem(item.id, item.type)}
+                        className={styles.purchase}>Equip</button>
+                )}
+            </div>
+            
 
         </div>
     );
