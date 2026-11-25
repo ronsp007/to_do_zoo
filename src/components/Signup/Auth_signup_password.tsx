@@ -3,9 +3,8 @@ import React from "react";
 
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import {auth, db} from "../../firebase";
-import {doc,setDoc} from "firebase/firestore";
+import { ref,set} from "firebase/database";
 import { FirebaseError } from "firebase/app";
-import type { UserData } from "./UserData";
 
 import styles from "./Auth_styles.module.css";
 import { Link,useNavigate } from "react-router";
@@ -33,8 +32,8 @@ function Register(){
 
         const newUser = createDefaultUserData(email);
 
-        await setDoc(
-          doc(db, "users", userCredential.user.uid),
+        await set(
+          ref(db, "users/" + userCredential.user.uid),
           newUser
         );
 

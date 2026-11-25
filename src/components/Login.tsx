@@ -14,11 +14,11 @@ export default function StartPage(){
           <h1>Welcome!</h1>
 
           <Link to="/login">
-            <button >Register</button>
+            <button >Login</button>
           </Link>
           
           <Link to="/register">
-            <button >Log in</button>
+            <button >Register</button>
           </Link>
 
         </div>

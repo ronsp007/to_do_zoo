@@ -14,7 +14,7 @@ import Register from './components/Signup/Auth_signup_password.tsx';
 import Login from './components/Signup/Auth_signin_password.tsx';
 import Timer from './components/Timer';
 
-import { MoneyBank, useCurrency } from './components/MoneyBank';
+import { AuthProvider } from "./components/Signup/AuthContext.tsx";
 import { PlayerProvider } from './components/PlayerContext';
 import { usePlayer } from './components/PlayerContext.tsx';
 
@@ -26,11 +26,11 @@ function App() {
 
   return (
     <>
-     <MoneyBank>
+     <AuthProvider>
         <PlayerProvider>
           <MainApp/>
         </PlayerProvider>  
-     </MoneyBank>
+     </AuthProvider>
     </>
   );
 }

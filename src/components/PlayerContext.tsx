@@ -1,5 +1,7 @@
+
 import { createContext, useContext, useState } from "react";
 import type { ItemType } from "../types/CharacterItem";
+import { useAuth } from "./Signup/AuthContext";
 
 // creates type EquippedItems, K is type of item like hat etc, color is stored as an index
 type EquippedItems = { 
@@ -10,7 +12,7 @@ type EquippedItems = {
 };
 
 // creates type Player
-type Player = {
+export type Player = {
     coins: number;
     ownedItems: number[];
     equipped: EquippedItems;
@@ -27,6 +29,7 @@ type PlayerContextType = {
 const PlayerContext = createContext<PlayerContextType | null>(null);
 
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
+    
     // sets the start values of player
     const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], equipped: {
         head: {itemId: 2, color: 0},
@@ -38,6 +41,9 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         hat: {itemId: null, color: 0}, 
         neckwear:{itemId: null, color: 0},      
     },});
+
+    const {user} = useAuth();
+    console.log("\nCurrent user: ", user?.email, "\n");
 
     // for buying an item
     function buyItem( itemId: number, price: number) {
@@ -81,3 +87,6 @@ export function usePlayer() {
 
     return context;
 }
+
+
+
