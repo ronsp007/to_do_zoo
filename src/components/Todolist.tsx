@@ -62,7 +62,7 @@ function Todolist() {
 
             </div>
 
-            <ul>
+            <ul className={styles.ul}>
                 {tasks.map((task) =>
                     <li className={styles.toDoList} key={task.id}>
                         <input
@@ -87,7 +87,7 @@ function Todolist() {
                         <button
                             className={styles.deleteButton}
                             onClick={() => deleteTask(task.id)}>
-                            Delete
+                            X
                         </button>
                     </li>
                 
