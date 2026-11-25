@@ -3,6 +3,8 @@ import styles from './Todolist.module.css';
 
 import { useState } from "react";
 
+import { usePlayer } from './PlayerContext';
+
 interface Task {
   id: number; 
   label: string;
@@ -10,6 +12,8 @@ interface Task {
 }
 
 function Todolist() {
+
+    
 
     const [tasks, setTasks] = useState<Task[]>([]);
     const [newTask, setNewTask] = useState<string>("");
@@ -36,12 +40,35 @@ function Todolist() {
     }
 
     function checkedTask(index: number) {
-        setTasks(tasks.map(task => 
-            task.id === index
-            ? {...task, done: !task.done}
-            : task
+        setTasks(tasks.map(task => {
+
+            
+
+            if(task.id == index) {
+                return {
+                    ...task,
+                    done: !task.done
+                };
+            } else {
+                return task;
+            }
+        }
+
+            //task.id === index
+           // ? {...task, done: !task.done}
+           // : task
         ));
+
     }
+
+    //function currencyUpdate(){
+   //      if(tasks.done) {
+
+    //     }
+
+
+   // }
+
 
     return (
         <>
@@ -62,7 +89,7 @@ function Todolist() {
 
             </div>
 
-            <ul>
+            <ul className={styles.ul}>
                 {tasks.map((task) =>
                     <li className={styles.toDoList} key={task.id}>
                         <input
@@ -87,7 +114,7 @@ function Todolist() {
                         <button
                             className={styles.deleteButton}
                             onClick={() => deleteTask(task.id)}>
-                            Delete
+                            x
                         </button>
                     </li>
                 
