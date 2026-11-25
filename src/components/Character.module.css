@@ -1,12 +1,53 @@
+.character {
+    height: 400px;
+    width: 300px;
+    background-color: aliceblue;
+}
 
-
-.animal {
+.head {
     position: absolute;
     transform: translateX(-50%);
+    top: 285px;
+}
+
+.body {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 430px;
+}
+
+.eyes {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 315px;
+}
+
+.ears {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 270px;
+}
+
+.nose {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 310px;
+}
+
+.tail {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 430px;
 }
 
 .hat {
     position: absolute;
     transform: translateX(-50%);
-    top: 40%;
+    top: 190px;
+}
+
+.neckwear {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 50px;
 }

@@ -1,6 +1,7 @@
 import styles from "./Character.module.css"
-import items from "../data/characterItems.json"
+import {items} from "../data/characterItems.ts"
 import { usePlayer } from './PlayerContext';
+import type { ItemType } from "../types/CharacterItem";
 
 // used for setting type to svg element
 type SvgComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -15,28 +16,44 @@ const svgComponents = import.meta.glob(
         }
     );
 
+const equippedTypes: (ItemType)[] = [
+    "tail",
+    "body",
+    "ears",
+    "head",
+    "nose",
+    "eyes",
+    "hat",
+    "neckwear"
+]
+
 // for displaying the character with all equipped items
 export default function Character({}) {
     const {player} = usePlayer();
-    // finds equipped items and their colors
-    const hat = items.find(item => item.id === player.equipped.hat.itemId);
-    const animal = items.find(item => item.id === player.equipped.animal.itemId);
-    const hatColor = hat ? hat.colors[player.equipped.hat.color] : "#0000000";
-    const animalColor = animal ? animal.colors[player.equipped.animal.color] : "#0000000";
+    // finds equipped items, their colors and imports them as SVGs
+    function getEquippedItem(type: ItemType) {
+        const equipped = player.equipped[type];
+        const item = items.find(item => item.id === equipped.itemId);
+        const color = item?.colors[equipped.color] ?? "#000000"
+        const SvgComponent = item ? svgComponents[`./assets/${item.filename}`] as SvgComponentType : null;
 
-    // imports their images as svg components
-    const SvgComponentHat = hat ? svgComponents["./assets/"+ hat.filename ] as SvgComponentType : null;
-    const SvgComponentAnimal = animal ? svgComponents["./assets/"+ animal.filename ] as SvgComponentType : null;
+        return { item, color, SvgComponent };
+    };
     
     return (
-        <div className="character">
-            {/* checks if there is an item of each type and displays them */}
-            {SvgComponentHat &&
-            <SvgComponentHat className={styles.hat} style={{ color: hatColor }}/>
-            }
-            {SvgComponentAnimal &&
-            <SvgComponentAnimal className={styles.animal} style={{ color: animalColor }}/>
-            }
+        <div className={styles.character}>
+            {equippedTypes.map(type => {
+                const equipped = getEquippedItem(type);
+                if (!equipped.SvgComponent) return null;
+                return (
+                    <equipped.SvgComponent
+                        key={type}
+                        className={styles[type]}
+                        style={{ color: equipped.color }}
+                    />
+                );
+            })}
+            
             
         </div>
     )

@@ -1,0 +1,14 @@
+<svg width="299" height="234" viewBox="0 0 299 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M255.5 40C229.649 41.8352 214.984 45.6005 188.5 57.5L243.5 111.5C258.331 83.0084 261.276 67.3386 255.5 40Z" fill="currentColor"/>
+<mask id="stroke0_193_180" maskUnits="userSpaceOnUse" x="186.5" y="38" width="73" height="76" fill="black">
+<rect fill="white" x="186.5" y="38" width="73" height="76"/>
+<path d="M255.5 40C229.649 41.8352 214.984 45.6005 188.5 57.5L243.5 111.5C258.331 83.0084 261.276 67.3386 255.5 40Z"/>
+</mask>
+<path d="M188.5 57.5C214.984 45.6005 229.649 41.8352 255.5 40C261.276 67.3386 258.331 83.0084 243.5 111.5L188.5 57.5Z" stroke-width="2" stroke-linecap="round" stroke="black" mask="url(#stroke0_193_180)"/>
+<path d="M43.2634 40C69.114 41.8352 83.7796 45.6005 110.263 57.5L55.2634 111.5C40.4326 83.0084 37.4876 67.3386 43.2634 40Z" fill="currentColor"/>
+<mask id="stroke1_193_180" maskUnits="userSpaceOnUse" x="39.2634" y="38" width="73" height="76" fill="black">
+<rect fill="white" x="39.2634" y="38" width="73" height="76"/>
+<path d="M43.2634 40C69.114 41.8352 83.7796 45.6005 110.263 57.5L55.2634 111.5C40.4326 83.0084 37.4876 67.3386 43.2634 40Z"/>
+</mask>
+<path d="M110.263 57.5C83.7796 45.6005 69.114 41.8352 43.2634 40C37.4876 67.3386 40.4326 83.0084 55.2634 111.5L110.263 57.5Z" stroke-width="2" stroke-linecap="round" stroke="black" mask="url(#stroke1_193_180)"/>
+</svg>

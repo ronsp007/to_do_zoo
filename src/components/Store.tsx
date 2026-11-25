@@ -1,5 +1,5 @@
 import styles from './Store.module.css';
-import items from "../data/characterItems.json"
+import {items} from "../data/characterItems.ts"
 import Item from './Item.tsx';
 import type { CharacterItem } from '../types/CharacterItem.ts';
 import type { ItemType } from "../types/CharacterItem";
@@ -8,10 +8,21 @@ import { useState } from 'react';
 
 // for mapping buttons displaying category
 const categoryLabels: Record<ItemType, string> = {
-    animal: "Djur",
+    head: "Huvud",
+    body: "Kropp",
+    eyes: "Ögon",
+    ears: "Öron",
+    nose: "Nos",
+    tail: "Svans",
     hat: "Hattar", 
-    necklace: "Halsband"
+    neckwear: "Halsband"
 };
+
+const nonRemovableCategories: (ItemType)[] = [
+    "head",
+    "eyes",
+    "body"
+]
 
 // for displaying the store page
 function Store() {
@@ -19,7 +30,7 @@ function Store() {
     // for accessing properties of items
     const typedItems = items as CharacterItem[];
     // sets which category is displayed first and filters items
-    const [selectedCategory, setSelectedCategory] = useState<ItemType>("animal");
+    const [selectedCategory, setSelectedCategory] = useState<ItemType>("head");
     const filteredItems = typedItems.filter(
         item => item.type === selectedCategory
     );
@@ -46,7 +57,7 @@ function Store() {
                 <Item key={item.id} item={item}/>
             ))}
             {/* for removing an item */}
-            {selectedCategory !== "animal" && (<button onClick={() => equipItem(null, selectedCategory)}>Remove</button>)}
+            {!nonRemovableCategories.includes(selectedCategory) && (<button onClick={() => equipItem(null, selectedCategory)}>Remove</button>)}
         </div>
     </div>   
   );

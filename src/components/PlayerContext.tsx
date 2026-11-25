@@ -28,7 +28,16 @@ const PlayerContext = createContext<PlayerContextType | null>(null);
 
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     // sets the start values of player
-    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2], equipped: {hat: {itemId: null, color: 0}, necklace:{itemId: null, color: 0}, animal: {itemId: 2, color: 0}},});
+    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], equipped: {
+        head: {itemId: 2, color: 0},
+        body: {itemId: 8, color: 0},
+        eyes: {itemId: 17, color: 0},
+        ears: {itemId: null, color: 0},
+        nose: {itemId: null, color: 0},
+        tail: {itemId: null, color: 0},
+        hat: {itemId: null, color: 0}, 
+        neckwear:{itemId: null, color: 0},      
+    },});
 
     // for buying an item
     function buyItem( itemId: number, price: number) {

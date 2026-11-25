@@ -1,0 +1,145 @@
+const yellow = "#F4DB82";
+const green = "#AAE089";
+const blue = "#C5DDED";
+const purple = "#AEAEED";
+const pink = "#EFACBA";
+const red = "#FF7B7B";
+
+export const items = [
+        {
+            "id": 1,
+            "filename": "hatCrown.svg",
+            "type":"hat",
+            "price":100,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 2,
+            "filename": "headRound.svg",
+            "type":"head",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 3,
+            "filename": "hatTop.svg",
+            "type":"hat",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]        
+        },
+        {
+            "id": 4,
+            "filename": "hatSanta.svg",
+            "type":"hat",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 5,
+            "filename": "noseDog.svg",
+            "type":"nose",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 6,
+            "filename": "tailDog.svg",
+            "type":"tail",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 7,
+            "filename": "earsPointy.svg",
+            "type":"ears",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 8,
+            "filename": "bodyBase.svg",
+            "type":"body",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 9,
+            "filename": "tailLion.svg",
+            "type":"tail",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 10,
+            "filename": "tailElephant.svg",
+            "type":"tail",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 11,
+            "filename": "noseFrog.svg",
+            "type":"nose",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 12,
+            "filename": "noseLion.svg",
+            "type":"nose",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 13,
+            "filename": "noseElephant.svg",
+            "type":"nose",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 14,
+            "filename": "bodyLion.svg",
+            "type":"body",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 15,
+            "filename": "earsLion.svg",
+            "type":"ears",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 16,
+            "filename": "earsElephant.svg",
+            "type":"ears",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 17,
+            "filename": "eyesBase.svg",
+            "type":"eyes",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 18,
+            "filename": "eyesSmile.svg",
+            "type":"eyes",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 19,
+            "filename": "eyesFrog.svg",
+            "type":"eyes",
+            "price":50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        }
+
+
+
+    ];

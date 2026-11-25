@@ -39,6 +39,9 @@ function Item( {item}: ItemProps ) {
         equipped ? styles.equipped :
         styles.owned;
 
+    console.log(item.filename);
+    console.log(svgComponents[`./assets/${item.filename}`]);
+
     return (
         <div>
             {/* extends css class to avoid repetition and renders elements conditionally */}
