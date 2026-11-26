@@ -3,9 +3,14 @@ import {signInWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../../firebase";
 import React from "react";
 import { FirebaseError } from "firebase/app";
-import styles from "./Auth_styles.module.css";
 import { Link } from "react-router";
 import { useNavigate } from "react-router";
+
+
+import styles from "./Auth_styles.module.css";
+import stylesGeneral from "../GeneralStyles.module.css";
+import stylesLogin from "../Login.module.css";
+
 
 function Login(){
   const [email, setEmail] = useState("");
@@ -38,29 +43,31 @@ function Login(){
   };
 
   return ( 
-    <>
-      <form onSubmit={handleLogin}>
-        <input 
-          type="email" 
-          placeholder="email" 
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+    <div className={stylesGeneral.mainContainer}>
+      <div className={stylesGeneral.whiteBoxContainer}>
+          <form className={styles.formContainer} onSubmit={handleLogin}>
+            <input className={styles.inputStyling}
+              type="email" 
+              placeholder="Email" 
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-        <input 
-          type="password" 
-          placeholder="Password" 
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button type="submit"> Login</button>
-      </form>
-      <p className={styles.errorMessage}>{error}</p>
+            <input className={styles.inputStyling}
+              type="password" 
+              placeholder="Password" 
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button className={stylesLogin.loginButton} type="submit"> Login</button>
+          </form>
+          <p className={styles.errorMessage}>{error}</p>
 
-      <Link to="/">
-        <p>Back</p>
-      </Link>
-    </>
+          <Link to="/">
+            <p>Back</p>
+          </Link>
+      </div>
+    </div>
 
   )
 }
