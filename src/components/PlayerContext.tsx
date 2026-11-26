@@ -3,6 +3,13 @@ import { createContext, useContext, useState } from "react";
 import type { ItemType } from "../types/CharacterItem";
 import { useAuth } from "./Signup/AuthContext";
 
+import { useEffect } from "react";
+import { onValue,ref,update } from "firebase/database";
+import {db} from "../firebase";
+
+import {createDefaultPlayer} from "./Signup/UserData";
+
+
 // creates type EquippedItems, K is type of item like hat etc, color is stored as an index
 type EquippedItems = { 
     [K in ItemType] : {
@@ -21,6 +28,7 @@ export type Player = {
 // creates type PlayerContextType containing Player and its functions
 type PlayerContextType = {
     player: Player;
+    loading: boolean;
     buyItem: (itemId: number, price: number) => void;
     equipItem: (itemId: number | null, type: keyof EquippedItems) => void;
     setItemColor: ( type: keyof EquippedItems, color: number ) => void
@@ -42,8 +50,50 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         neckwear:{itemId: null, color: 0},      
     },});
 
+    const [loading, setLoading] = useState(true);
+    const [hasLoadedPlayer, setHasLoadedPlayer] = useState<string | null >(null)>;
+   //gets the current signed in user 
     const {user} = useAuth();
     console.log("\nCurrent user: ", user?.email, "\n");
+
+    useEffect(() => {
+        if(!user){
+            setLoading(false);
+            return;
+        }
+        console.log("Player before loading:", player);
+
+        setHasLoadedPlayer(false);
+        setPlayer(createDefaultPlayer()); //resets player state
+
+        const playerRef = ref(db, "users/" + user.uid + "/player");
+
+        const unsubscribe = onValue(
+            playerRef, (snapshot) => {
+                const data = snapshot.val();
+                console.log("Firebase player data", data);
+
+                if (data) {
+                    setPlayer(data);
+                }
+                setHasLoadedPlayer(true);
+                setLoading(false);
+            }
+        );        
+    }, [user]);
+
+    useEffect(()=>{
+        if(!user){
+            return;
+        }
+
+        if(!hasLoadedPlayer) return;
+        console.log("Saving player for: ", user.email);
+
+        update(
+            ref(db, "users/" + user.uid), {player}
+        );
+    }, [player, user, hasLoadedPlayer]);
 
     // for buying an item
     function buyItem( itemId: number, price: number) {
@@ -72,7 +122,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
 
     // makes context available to other components inside provider
     return (
-        <PlayerContext.Provider value={{ player, buyItem, equipItem, setItemColor }}>
+        <PlayerContext.Provider value={{ player, loading, buyItem, equipItem, setItemColor }}>
             {children}
         </PlayerContext.Provider>
     );

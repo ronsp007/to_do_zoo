@@ -23,6 +23,7 @@ import { usePlayer } from './components/PlayerContext.tsx';
 
 function App() {
   
+  
 
   return (
     <>
@@ -36,9 +37,12 @@ function App() {
 }
 
 function MainApp() {
-  const { player } = usePlayer();
+  const { player, loading } = usePlayer();
 
   //const {currency, setCurrency} = useCurrency();
+
+  //console.log("Loading:", loading);
+  //console.log("Player: ", player); 
 
   return (
      <>
@@ -46,6 +50,8 @@ function MainApp() {
           <h2>Pengar: {player.coins}</h2>
           {/*<p>Money: {currency}</p> */}
         </div>
+
+        
         
 
         <BrowserRouter>
