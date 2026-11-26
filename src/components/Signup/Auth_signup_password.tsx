@@ -10,6 +10,9 @@ import styles from "./Auth_styles.module.css";
 import { Link,useNavigate } from "react-router";
 import { createDefaultUserData } from "./UserData";
 
+import stylesLogin from "../Login.module.css";
+import stylesGeneral from "../GeneralStyles.module.css";
+
 function Register(){
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,29 +53,31 @@ function Register(){
   };
 
   return ( 
-    <>
-      <form onSubmit={handleRegister}>
-        <input 
-          type="email" 
-          placeholder="email" 
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+    <div className={stylesGeneral.mainContainer}>
+      <div className={stylesGeneral.whiteBoxContainer}>
+         <form className={styles.formContainer} onSubmit={handleRegister}>
+            <input className={styles.inputStyling}
+              type="email" 
+              placeholder="Email" 
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-        <input 
-          type="password" 
-          placeholder="Password" 
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button type="submit"> Register</button>
-      </form>
-      <p className={styles.errorMessage}>{error}</p>
+            <input className={styles.inputStyling}
+              type="password" 
+              placeholder="Password" 
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button className={stylesLogin.loginButton} type="submit"> Register</button>
+          </form>
+            <p className={styles.errorMessage}>{error}</p>
 
-      <Link to="/">
-        <p>Back</p>
-      </Link>
-    </>
+            <Link to="/">
+              <p>Back</p>
+          </Link>
+      </div>
+    </div>
 
   )
 }

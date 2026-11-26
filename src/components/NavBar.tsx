@@ -28,9 +28,12 @@ export default function NavBar(){
 
             <Link to="/timer">
                 <img src={ClockIcon} alt="Timer" />
-            </Link> {""}
+            </Link>
+            <Link to="/settings">
+                Statistic
+            </Link> 
              {/*
-                <Link to="/statistic">Statistic</Link> |{""}
+                
                 <Link to="/house">House</Link> |{""}
             */}
 

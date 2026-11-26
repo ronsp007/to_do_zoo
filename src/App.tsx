@@ -13,6 +13,7 @@ import StartPage from './components/Login';
 import Register from './components/Signup/Auth_signup_password.tsx';
 import Login from './components/Signup/Auth_signin_password.tsx';
 import Timer from './components/Timer';
+import Settings from './components/Settings.tsx';
 
 import { AuthProvider } from "./components/Signup/AuthContext.tsx";
 import { PlayerProvider } from './components/PlayerContext';
@@ -37,7 +38,7 @@ function App() {
 }
 
 function MainApp() {
-  const { player, loading } = usePlayer();
+  const { player} = usePlayer();
 
   //const {currency, setCurrency} = useCurrency();
 
@@ -65,6 +66,7 @@ function MainApp() {
                 <Route path="/store" element={<Store />} />
                 <Route path="/todo" element={<Todolist />} />
                 <Route path="/timer" element={<Timer />} />
+                <Route path="/settings" element={<Settings />} />
               </Route>
             </Routes>
         </BrowserRouter>
