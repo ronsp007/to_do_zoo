@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 
 import styles from './Timer.module.css';
 
+import { usePlayer } from './PlayerContext';
+
 
 function Timer() {
   const [newPoints, setNewPoints] =useState(0);
   const [isOpen, setIsOpen] = useState(false);
 
+  const {addCoins }= usePlayer();
   const [isRunning, setIsRunning] = useState(false); //Är timern igång eller inte
   const [elapsedTime, setElapsedTime] = useState(0); //Tid som gått sedan timern startades
   const intervalIdRef = useRef<number | null>(null); //Referens till intervallet som körs för att uppdatera tiden
@@ -32,6 +35,7 @@ function Timer() {
 
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
+          addCoins(earned);
           //setCurrency((prev) => prev + earned);
           setElapsedTime(0);
           setNewPoints(earned);
@@ -76,6 +80,7 @@ function Timer() {
     if (watchType === 'countUp') {
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
+          addCoins(earned);
           //setCurrency((prev) => prev + earned);
           setNewPoints(earned);
     }
