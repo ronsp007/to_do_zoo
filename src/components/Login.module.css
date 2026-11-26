@@ -1,0 +1,30 @@
+.standardButton {
+    background-color: rgb(160, 173, 173);
+    cursor: pointer;
+    border-radius: 3ch; 
+    padding: 2%;
+    padding-left: 5%;
+    padding-right: 5%;
+    font-size: 16px;
+
+}
+.standardButton:hover {
+    background-color: rgb(158, 91, 107);
+    color: white;
+}
+
+.loginButton {
+    background-color: rgb(160, 173, 173);
+    cursor: pointer;
+    border-radius: 3ch; 
+    padding: 2%;
+    padding-left: 5%;
+    padding-right: 5%;
+    font-size: 16px;
+}
+
+.loginButton:hover{
+    background-color: rgb(91, 158, 127);
+    color: white;
+}
+
