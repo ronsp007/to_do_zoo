@@ -40,8 +40,7 @@ function Item( {item, onAnimate}: ItemProps ) {
         equipped ? styles.equipped :
         styles.owned;
 
-    console.log(item.filename);
-    console.log(svgComponents[`./assets/${item.filename}`]);
+    const canAfford = player.coins >= item.price;
 
     return (
         <div>
@@ -67,8 +66,13 @@ function Item( {item, onAnimate}: ItemProps ) {
                 )}
                 {!owned ? (
                     <button
-                        onClick={() => {buyItem(item.id, item.price); onAnimate();}}
-                        className={styles.purchase}
+                        className={canAfford ? styles.purchase : styles.unable}
+                        onClick={() => {
+                            if (canAfford) {
+                                buyItem(item.id, item.price); 
+                                onAnimate();
+                            }
+                        }}
                     >Buy for {item.price} coins</button>
                 ) : equipped ? (
                     <button className={styles.purchase}>Equipped!</button>
