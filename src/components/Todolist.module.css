@@ -1,11 +1,27 @@
+
 .mainDiv {
+  /*
   padding: 20px;
   padding-top: 5px;
   margin: 5px;
   margin-top: 5%;
   border-radius: 10px;
-  background-color: rgb(230, 230, 230);
+  background-color: transparent;
+  z-index: 1; */
 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  box-sizing: border-box;
+  width: 90vw;
+  max-width: 420px;
+  height: 75dvh;
+  padding: 16px;
+  border-radius: 20px;
+  background-image: url("./assets/ToDoList.svg");
+  background-repeat: no-repeat;
+  background-size: 57dvh;
 }
 
 .addButton {
@@ -19,8 +35,9 @@
 }
 
 .inputField {
-  font-size: 100%;
+  font-size: 110%;
   color: black;
+
 }
 
 .addTaskBar {
@@ -38,15 +55,17 @@
   display: flex;
   flex-direction: row;
   height: 60px;
-  width: 340px;
+  width: 280px;
   align-items: center;
   color: black;
 }
 
 .checkbox {
-  flex: 1;
-  padding: 25px;
+  flex: 0;
+  padding: 0px;
   color: black;
+  accent-color: #AFE8BA;
+  margin: 0;
 }
 
 .checkbox:checked {
@@ -57,6 +76,7 @@
   flex: 2;
   font-family: Arial, Helvetica, sans-serif;
   text-align: left;
+  margin-left: 20px;
 }
 
 .deleteButton {
@@ -71,3 +91,25 @@
   margin-left: auto;
   font-size: 20px;
 }
+
+.assets {
+  /*position: relative;
+  width: 393px;
+  height: 852px;
+  z-index: 0;
+  padding: 10px;
+ */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 93dvh;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: 16px;
+  padding-bottom: 10px;
+  
+}
+
+
+

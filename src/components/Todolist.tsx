@@ -5,6 +5,8 @@ import { useState } from "react";
 
 import { usePlayer } from './PlayerContext';
 
+//import ToDoList from "./assets/ToDoList.svg";
+
 interface Task {
   id: number; 
   label: string;
@@ -18,7 +20,7 @@ function Todolist() {
     const [tasks, setTasks] = useState<Task[]>([]);
     const [newTask, setNewTask] = useState<string>("");
 
-    const {player, addCoins }= usePlayer();
+    const {addCoins}= usePlayer();
 
     console.log(newTask);
     console.log(tasks);
@@ -42,10 +44,13 @@ function Todolist() {
         setTasks(tasks.filter(task => task.id !== index));
     }
 
-    function checkedTask(index: number) {
+    function checkedTask(index: number, done: boolean) {
+        if (done){
+            addCoins(-10);
+        } else {
+            addCoins(10); //lägger till 5 coins (minus fungerar också)
+        }
         
-        addCoins(5); //lägger till 5 coins (minus fungerar också)
-
         setTasks(tasks.map(task => {
 
             if(task.id == index) {
@@ -76,58 +81,66 @@ function Todolist() {
 
     return (
         <>
-        <div className={styles.mainDiv}>
+        <div className={styles.assets} >
             
-            <div className={styles.addTaskBar}>
-                <input
-                    className={styles.inputField}
-                    type="text"
-                    placeholder ="Enter a task..."
-                    value={newTask}
-                    onChange={(event) => setNewTask(event.target.value)}/>
-                <button
-                    className={styles.addButton}
-                    onClick={addTask}>
-                    Add
-                </button>
+            
+            <div className={styles.mainDiv}>
+                
+                <div className={styles.addTaskBar}>
+                    <input
+                        className={styles.inputField}
+                        type="text"
+                        placeholder ="Enter a task..."
+                        value={newTask}
+                        onChange={(event) => setNewTask(event.target.value)}/>
+                    <button
+                        className={styles.addButton}
+                        onClick={addTask}>
+                        Add
+                    </button>
+
+                </div>
+
+                <ul className={styles.ul}>
+                    {tasks.map((task) =>
+                        <li className={styles.toDoList} key={task.id}>
+                            <input
+                                type="checkbox"
+                                className={styles.checkbox}
+                                checked={task.done}
+                                onChange={() => checkedTask(task.id, task.done)}>
+                            </input>
+                            <span className={styles.task}
+                                style={{
+                                    textDecoration: task.done
+                                    ? "line-through"
+                                    : "none",
+
+                                    color: task.done
+                                    ? "gray"
+                                    : "black"
+                                }}
+                            
+                            >{task.label}
+                            </span>
+                            <button
+                                className={styles.deleteButton}
+                                onClick={() => deleteTask(task.id)}>
+                                x
+                            </button>
+                        </li>
+                    
+                    )}
+                </ul>
 
             </div>
-
-            <ul className={styles.ul}>
-                {tasks.map((task) =>
-                    <li className={styles.toDoList} key={task.id}>
-                        <input
-                            type="checkbox"
-                            className={styles.checkbox}
-                            checked={task.done}
-                            onChange={() => checkedTask(task.id)}>
-                        </input>
-                        <span className={styles.task}
-                            style={{
-                                textDecoration: task.done
-                                ? "line-through"
-                                : "none",
-
-                                color: task.done
-                                ? "gray"
-                                : "black"
-                            }}
-                        
-                        >{task.label}
-                        </span>
-                        <button
-                            className={styles.deleteButton}
-                            onClick={() => deleteTask(task.id)}>
-                            x
-                        </button>
-                    </li>
-                
-                )}
-            </ul>
-
+        
         </div>
         </>
     );
 }
 
 export default Todolist;
+
+//<img src={ToDoList} alt="ToDoList" />
+//<img className={styles.background} src={ToDoList} alt="TODOLIST"/>
