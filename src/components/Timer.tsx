@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 
 import styles from './Timer.module.css';
 
-import { useCurrency } from "./MoneyBank";
-
 
 function Timer() {
   const [newPoints, setNewPoints] =useState(0);
   const [isOpen, setIsOpen] = useState(false);
-  const { setCurrency } = useCurrency();
+
   const [isRunning, setIsRunning] = useState(false); //Är timern igång eller inte
   const [elapsedTime, setElapsedTime] = useState(0); //Tid som gått sedan timern startades
   const intervalIdRef = useRef<number | null>(null); //Referens till intervallet som körs för att uppdatera tiden
@@ -34,7 +32,7 @@ function Timer() {
 
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
-          setCurrency((prev) => prev + earned);
+          //setCurrency((prev) => prev + earned);
           setElapsedTime(0);
           setNewPoints(earned);
           setIsOpen(true);
@@ -47,7 +45,7 @@ function Timer() {
         clearInterval(intervalIdRef.current);
       }
     };
-  }, [isRunning, watchType, countdownTime, elapsedTime, setCurrency]);
+  }, [isRunning, watchType, countdownTime, elapsedTime]);
 
   function start() {
     {
@@ -78,7 +76,7 @@ function Timer() {
     if (watchType === 'countUp') {
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
-          setCurrency((prev) => prev + earned);
+          //setCurrency((prev) => prev + earned);
           setNewPoints(earned);
     }
     setElapsedTime(0);
