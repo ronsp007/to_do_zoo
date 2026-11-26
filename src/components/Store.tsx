@@ -5,17 +5,18 @@ import type { CharacterItem } from '../types/CharacterItem.ts';
 import type { ItemType } from "../types/CharacterItem";
 import { usePlayer } from './PlayerContext';
 import { useState } from 'react';
+import coin from './assets/coin.svg';
 
 // for mapping buttons displaying category
 const categoryLabels: Record<ItemType, string> = {
-    head: "Huvud",
-    body: "Kropp",
-    eyes: "Ögon",
-    ears: "Öron",
-    nose: "Nos",
-    tail: "Svans",
-    hat: "Hattar", 
-    neckwear: "Halsband"
+    head: "Head",
+    body: "Body",
+    eyes: "Eyes",
+    ears: "Ears",
+    nose: "Nose",
+    tail: "Tail",
+    hat: "Hat", 
+    neckwear: "Neckwear"
 };
 
 const nonRemovableCategories: (ItemType)[] = [
@@ -26,7 +27,7 @@ const nonRemovableCategories: (ItemType)[] = [
 
 // for displaying the store page
 function Store() {
-    const { equipItem } = usePlayer();
+    const { player, equipItem } = usePlayer();
     // for accessing properties of items
     const typedItems = items as CharacterItem[];
     // sets which category is displayed first and filters items
@@ -34,6 +35,15 @@ function Store() {
     const filteredItems = typedItems.filter(
         item => item.type === selectedCategory
     );
+
+    // for animating coins, trigger button in Item
+    const [animate, setAnimate] = useState(false);
+    function triggerAnimation() {
+        setAnimate(true);
+        setTimeout(() => {
+            setAnimate(false);
+        }, 500);
+    }
     
   return (
     <div>
@@ -41,6 +51,12 @@ function Store() {
             <button>Figur</button>
             <button>Rum</button>
         </div>*/}
+        <div className={styles.coinbox}>
+            <div className={styles.coins}>
+                <img src={coin} alt="coin" className={animate ? styles.animate : ""}/>
+                <h2>{player.coins}</h2>
+            </div>
+        </div>
         <div className={styles.store}>
             <div className={styles.accessorycategory}>
                 {/* goes through categories and displays buttons at the top */}
@@ -54,10 +70,10 @@ function Store() {
             </div>
             {/* displays all items of selected type */}
             {filteredItems.map((item) => (
-                <Item key={item.id} item={item}/>
+                <Item key={item.id} item={item} onAnimate={triggerAnimation}/>
             ))}
             {/* for removing an item */}
-            {!nonRemovableCategories.includes(selectedCategory) && (<button onClick={() => equipItem(null, selectedCategory)}>Remove</button>)}
+            {!nonRemovableCategories.includes(selectedCategory) && (<button onClick={() => equipItem(null, selectedCategory)} className={styles.remove}>Remove</button>)}
         </div>
     </div>   
   );

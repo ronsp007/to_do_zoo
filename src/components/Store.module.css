@@ -9,7 +9,44 @@ body {
     margin: 0 auto; 
     overflow-y: auto;
     height: 800px;
-    
+}
+
+.coinbox {
+    width: 90%;
+    margin: 0 auto; 
+}
+
+.coins {
+    display: flex;
+    background-color: white;
+    border-radius: 20px;
+    width: fit-content;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-left: auto;
+}
+
+.coins img {
+    height: 30px;
+    margin: 10px;
+}
+
+.animate {
+    animation: spin 1.0s ease;
+}
+
+@keyframes spin {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.coins h2 {
+    margin: 10px;
+    margin-left: 0px;
 }
 
 .storecategory button {
@@ -31,6 +68,9 @@ body {
     padding: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
 }
 
 .accessorycategory button {
@@ -43,4 +83,11 @@ body {
 .accessorycategory button.active {
     background-color:#4141d9;
     color: white;
+}
+
+.remove {
+    background-color:#c0c0c0;
+    border: 0;
+    border-radius: 10px;
+    padding: 7px;
 }

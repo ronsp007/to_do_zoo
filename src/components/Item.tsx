@@ -6,6 +6,7 @@ import React from 'react';
 // creates interface for item props
 interface ItemProps {
     item: CharacterItem;
+    onAnimate: () => void;
 }
 
 // used for setting type to svg element
@@ -22,7 +23,7 @@ const svgComponents = import.meta.glob(
     );
 
 // for displaying an item in the store
-function Item( {item}: ItemProps ) {
+function Item( {item, onAnimate}: ItemProps ) {
     const { player, buyItem, equipItem, setItemColor } = usePlayer();
     // checks if item is owned
     const owned = player.ownedItems.includes(item.id);
@@ -66,9 +67,9 @@ function Item( {item}: ItemProps ) {
                 )}
                 {!owned ? (
                     <button
-                        onClick={() => buyItem(item.id, item.price)}
+                        onClick={() => {buyItem(item.id, item.price); onAnimate();}}
                         className={styles.purchase}
-                    >Köp för {item.price} pengar</button>
+                    >Buy for {item.price} coins</button>
                 ) : equipped ? (
                     <button className={styles.purchase}>Equipped!</button>
                 ) : (
