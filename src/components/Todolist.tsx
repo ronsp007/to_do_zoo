@@ -17,6 +17,9 @@ function Todolist() {
 
     const [tasks, setTasks] = useState<Task[]>([]);
     const [newTask, setNewTask] = useState<string>("");
+
+    const {player, addCoins }= usePlayer();
+
     console.log(newTask);
     console.log(tasks);
 
@@ -40,9 +43,10 @@ function Todolist() {
     }
 
     function checkedTask(index: number) {
-        setTasks(tasks.map(task => {
+        
+        addCoins(5); //lägger till 5 coins (minus fungerar också)
 
-            
+        setTasks(tasks.map(task => {
 
             if(task.id == index) {
                 return {

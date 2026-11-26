@@ -31,7 +31,8 @@ type PlayerContextType = {
     loading: boolean;
     buyItem: (itemId: number, price: number) => void;
     equipItem: (itemId: number | null, type: keyof EquippedItems) => void;
-    setItemColor: ( type: keyof EquippedItems, color: number ) => void
+    setItemColor: ( type: keyof EquippedItems, color: number ) => void;
+    addCoins: (amount:number) => void;
 };
 
 const PlayerContext = createContext<PlayerContextType | null>(null);
@@ -51,7 +52,9 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     },});
 
     const [loading, setLoading] = useState(true);
-    const [hasLoadedPlayer, setHasLoadedPlayer] = useState<string | null >(null)>;
+    //const [hasLoadedPlayer, setHasLoadedPlayer] = useState(false);
+    const [loadedUserId, setLoadedUserId] = useState<string | null>(null)
+
    //gets the current signed in user 
     const {user} = useAuth();
     console.log("\nCurrent user: ", user?.email, "\n");
@@ -63,7 +66,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         }
         console.log("Player before loading:", player);
 
-        setHasLoadedPlayer(false);
+        //setHasLoadedPlayer(false);
         setPlayer(createDefaultPlayer()); //resets player state
 
         const playerRef = ref(db, "users/" + user.uid + "/player");
@@ -76,7 +79,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
                 if (data) {
                     setPlayer(data);
                 }
-                setHasLoadedPlayer(true);
+                setLoadedUserId(user.uid);
                 setLoading(false);
             }
         );        
@@ -86,14 +89,15 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         if(!user){
             return;
         }
+        if(loadedUserId !== user.uid) return;
 
-        if(!hasLoadedPlayer) return;
         console.log("Saving player for: ", user.email);
 
         update(
             ref(db, "users/" + user.uid), {player}
         );
-    }, [player, user, hasLoadedPlayer]);
+    }, [player, user, loadedUserId]);
+
 
     // for buying an item
     function buyItem( itemId: number, price: number) {
@@ -120,9 +124,16 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         }))
     }
 
+    function addCoins(amount:number){
+        setPlayer((prev) => ({ //prev = current value of player
+            ...prev,
+            coins: prev.coins + amount,
+        }));
+    }
+
     // makes context available to other components inside provider
     return (
-        <PlayerContext.Provider value={{ player, loading, buyItem, equipItem, setItemColor }}>
+        <PlayerContext.Provider value={{ player, loading, buyItem, equipItem, setItemColor, addCoins }}>
             {children}
         </PlayerContext.Provider>
     );
