@@ -4,6 +4,9 @@ const blue = "#C5DDED";
 const purple = "#AEAEED";
 const pink = "#EFACBA";
 const red = "#FF7B7B";
+const black = "#000000";
+const orange = "#F29220";
+const brown = "#C1A081";
 
 export const items = [
         {
@@ -60,7 +63,7 @@ export const items = [
             "filename": "bodyBase.svg",
             "type":"body",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [yellow, green, blue, purple, orange, red]
         },
         {
             "id": 9,
@@ -88,7 +91,7 @@ export const items = [
             "filename": "noseLion.svg",
             "type":"nose",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [black]
         },
         {
             "id": 13,
@@ -138,6 +141,97 @@ export const items = [
             "type":"eyes",
             "price":50,
             "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 20,
+            "filename": "earsDog.svg",
+            "type":"ears",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 21,
+            "filename": "neckwearScarf.svg",
+            "type":"neckwear",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 22,
+            "filename": "hatCap.svg",
+            "type":"hat",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 23,
+            "filename": "hatParty.svg",
+            "type":"hat",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 24,
+            "filename": "noseFox.svg",
+            "type":"nose",
+            "price": 50,
+            "colors": [black]
+        },
+        {
+            "id": 25,
+            "filename": "headFox.svg",
+            "type":"head",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, orange, red]
+        },
+        {
+            "id": 26,
+            "filename": "eyesFox.svg",
+            "type":"eyes",
+            "price": 50,
+            "colors": [black]
+        },
+        {
+            "id": 27,
+            "filename": "earsFox.svg",
+            "type":"ears",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, orange, red]
+        },
+        {
+            "id": 28,
+            "filename": "noseBear.svg",
+            "type":"nose",
+            "price": 50,
+            "colors": [black]
+        },
+        {
+            "id": 29,
+            "filename": "headBear.svg",
+            "type":"head",
+            "price": 50,
+            "colors": [brown, green, blue, purple, orange, red]
+        },
+        {
+            "id": 30,
+            "filename": "eyesBear.svg",
+            "type":"eyes",
+            "price": 50,
+            "colors": [black]
+        },
+        {
+            "id": 31,
+            "filename": "earsBear.svg",
+            "type":"ears",
+            "price": 50,
+            "colors": [brown, green, blue, purple, orange, red]
+        },
+        {
+            "id": 32,
+            "filename": "bodyBear.svg",
+            "type":"body",
+            "price": 50,
+            "colors": [brown, green, blue, purple, orange, red]
         }
 
 

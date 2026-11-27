@@ -5,6 +5,9 @@ import { useState } from "react";
 
 import { usePlayer } from './PlayerContext';
 
+import generalStyles from './GeneralStyles.module.css';
+import coin from './assets/coin.svg';
+
 //import ToDoList from "./assets/ToDoList.svg";
 
 interface Task {
@@ -48,6 +51,7 @@ function Todolist() {
         if (done){
             addCoins(-10);
         } else {
+            triggerAnimation();
             addCoins(10); //lägger till 5 coins (minus fungerar också)
         }
         
@@ -78,13 +82,29 @@ function Todolist() {
 
    // }
 
+    // for animating coins
+    const { player } = usePlayer();
+    const [animate, setAnimate] = useState(false);
+    function triggerAnimation() {
+        setAnimate(true);
+        setTimeout(() => {
+            setAnimate(false);
+        }, 500);
+    }
+
 
     return (
         <>
         <div className={styles.assets} >
-            
+            <div className={generalStyles.coinbox}>
+                <div className={generalStyles.coins}>
+                    <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
+                    <h2>{player.coins}</h2>
+                </div>
+            </div>
             
             <div className={styles.mainDiv}>
+                
                 
                 <div className={styles.addTaskBar}>
                     <input

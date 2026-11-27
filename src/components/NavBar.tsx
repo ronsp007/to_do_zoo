@@ -1,37 +1,38 @@
 import styles from './NavBar.module.css';
 
 
-import {Link} from 'react-router';
+import {NavLink} from 'react-router';
 import homeIcon from './assets/homeIcon.svg';
 import ClosetIcon from './assets/ClosetIcon.svg';
-import ListIcon from './assets/Listicon.svg';
+import ListIcon from './assets/Listicon.svg?react';
 import ClockIcon from './assets/ClockIcon.svg';
 
 export default function NavBar(){
 
-
     return(
         <nav className={styles.mainbar}>
 
-            <Link to="/store">
+            <NavLink to="/store">
                 <img src={ClosetIcon} alt="Closet"/>
             
-            </Link> {""}
+            </NavLink> {""}
 
-            <Link to="/todo">
-                <img src={ListIcon} alt="List"/>
-            </Link> {""}
+            <NavLink to="/todo">
+                {({ isActive }) => (
+                    <ListIcon className={isActive ? styles.activeIcon : styles.icon}/>
+                )}    
+            </NavLink> {""}
 
-            <Link to="/home">
+            <NavLink to="/home">
                 <img src={homeIcon} alt="Home" />
-            </Link> {""}
+            </NavLink> {""}
 
-            <Link to="/timer">
+            <NavLink to="/timer">
                 <img src={ClockIcon} alt="Timer" />
-            </Link>
-            <Link to="/settings">
+            </NavLink>
+            <NavLink to="/settings">
                 Statistic
-            </Link> 
+            </NavLink> 
              {/*
                 
                 <Link to="/house">House</Link> |{""}

@@ -38,7 +38,7 @@ function App() {
 }
 
 function MainApp() {
-  const { player} = usePlayer();
+  //const { player} = usePlayer();
 
   //const {currency, setCurrency} = useCurrency();
 
@@ -47,14 +47,6 @@ function MainApp() {
 
   return (
      <>
-        <div> {/*Vi behöver flytta på den här så att den inte är på inloggsidan */}
-          <h2>Pengar: {player.coins}</h2>
-          {/*<p>Money: {currency}</p> */}
-        </div>
-
-        
-        
-
         <BrowserRouter>
             <Routes>
               <Route path="/" element ={<StartPage/>} />

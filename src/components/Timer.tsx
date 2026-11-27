@@ -4,6 +4,8 @@ import styles from './Timer.module.css';
 
 import { usePlayer } from './PlayerContext';
 
+import generalStyles from './GeneralStyles.module.css';
+import coin from './assets/coin.svg';
 
 function Timer() {
   const [newPoints, setNewPoints] =useState(0);
@@ -36,6 +38,7 @@ function Timer() {
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
           addCoins(earned);
+          triggerAnimation();
           //setCurrency((prev) => prev + earned);
           setElapsedTime(0);
           setNewPoints(earned);
@@ -83,6 +86,7 @@ function Timer() {
           addCoins(earned);
           //setCurrency((prev) => prev + earned);
           setNewPoints(earned);
+          triggerAnimation();
     }
     setElapsedTime(0);
   }
@@ -143,6 +147,16 @@ function Timer() {
     setCountdownTime(total * 1000);
   }
 
+  // for animating coins, trigger button in Item
+  const { player } = usePlayer();
+    const [animate, setAnimate] = useState(false);
+    function triggerAnimation() {
+        setAnimate(true);
+        setTimeout(() => {
+            setAnimate(false);
+        }, 500);
+    }
+
   return (
     <>
       {/*Allt ovantför vita rutan*/}
@@ -150,6 +164,13 @@ function Timer() {
         <button onClick={reset}>Reset</button>
         <p className={styles.points}>Points: {points}</p>
       </header>
+
+      <div className={generalStyles.coinbox}>
+            <div className={generalStyles.coins}>
+                <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
+                <h2>{player.coins}</h2>
+            </div>
+        </div>
 
       {/*Main innehåller vita rutan och focusknappen, section är den vita rutan*/}
       <main className={styles.container}>

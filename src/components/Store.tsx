@@ -5,6 +5,7 @@ import type { CharacterItem } from '../types/CharacterItem.ts';
 import type { ItemType } from "../types/CharacterItem";
 import { usePlayer } from './PlayerContext';
 import { useState } from 'react';
+import generalStyles from './GeneralStyles.module.css';
 import coin from './assets/coin.svg';
 
 // for mapping buttons displaying category
@@ -51,10 +52,13 @@ function Store() {
             <button>Figur</button>
             <button>Rum</button>
         </div>*/}
-        <div className={styles.coinbox}>
-            <div className={styles.coins}>
-                <img src={coin} alt="coin" className={animate ? styles.animate : ""}/>
-                <h2>{player.coins}</h2>
+        <div className={generalStyles.header}>
+            <h1>Store</h1>
+            <div className={generalStyles.coinbox}>
+                <div className={generalStyles.coins}>
+                    <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
+                    <h2>{player.coins}</h2>
+                </div>
             </div>
         </div>
         <div className={styles.store}>
@@ -68,12 +72,14 @@ function Store() {
                     >{categoryLabels[category]}</button>
                 ))}
             </div>
-            {/* displays all items of selected type */}
-            {filteredItems.map((item) => (
-                <Item key={item.id} item={item} onAnimate={triggerAnimation}/>
-            ))}
-            {/* for removing an item */}
-            {!nonRemovableCategories.includes(selectedCategory) && (<button onClick={() => equipItem(null, selectedCategory)} className={styles.remove}>Remove</button>)}
+            <div className={styles.items}>
+                {/* displays all items of selected type */}
+                {filteredItems.map((item) => (
+                    <Item key={item.id} item={item} onAnimate={triggerAnimation}/>
+                ))}
+                {/* for removing an item */}
+                {!nonRemovableCategories.includes(selectedCategory) && (<button onClick={() => equipItem(null, selectedCategory)} className={styles.remove}>Remove</button>)}
+            </div>
         </div>
     </div>   
   );

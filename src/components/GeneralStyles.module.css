@@ -36,3 +36,55 @@
     font-size: 16px;
 
 }
+
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.header h1 {
+    grid-column: 2;
+}
+
+.coinbox {
+    width: 90%;
+    margin: 0 auto; 
+    padding-top: 10px;
+    grid-column: 3;
+    justify-self: end;
+    padding-right: 10px;
+}
+
+.coins {
+    display: flex;
+    background-color: white;
+    border-radius: 20px;
+    width: fit-content;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-left: auto;
+}
+
+.coins img {
+    height: 30px;
+    margin: 10px;
+}
+
+.animate {
+    animation: spin 1.0s ease;
+}
+
+@keyframes spin {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.coins h2 {
+    margin: 10px;
+    margin-left: 0px;
+}

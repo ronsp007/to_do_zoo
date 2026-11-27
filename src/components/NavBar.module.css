@@ -36,3 +36,15 @@ nav img {
     height: 25px;
     object-fit: fill;
 }
+
+.icon {
+    width: 30px;
+    height: 25px;
+    color: white;
+}
+
+.activeIcon {
+    width: 30px;
+    height: 25px;
+    color: pink;
+}

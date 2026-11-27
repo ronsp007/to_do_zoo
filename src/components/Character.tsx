@@ -8,13 +8,13 @@ type SvgComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 // imports the images as svg elements, for allowing recoloring
 const svgComponents = import.meta.glob(
-        "./assets/*.svg",
-        {
-            eager: true,
-            query: "?react",
-            import: "default",
-        }
-    );
+    "./assets/*.svg",
+    {
+        eager: true,
+        query: "?react",
+        import: "default",
+    }
+);
 
 const equippedTypes: (ItemType)[] = [
     "tail",

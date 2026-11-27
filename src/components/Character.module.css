@@ -1,7 +1,6 @@
 .character {
     height: 400px;
     width: 300px;
-    background-color: aliceblue;
 }
 
 .head {
@@ -49,5 +48,5 @@
 .neckwear {
     position: absolute;
     transform: translateX(-50%);
-    top: 50px;
+    top: 430px;
 }

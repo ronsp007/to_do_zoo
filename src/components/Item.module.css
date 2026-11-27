@@ -26,6 +26,7 @@
 }
 
 .itembox {
+    background-color: white;
     border-radius: 20px;
     width: 90%;
     margin: 0 auto; 
