@@ -3,7 +3,7 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #bbc7ef;
+        fill: currentColor;
         stroke: #000;
         stroke-miterlimit: 10;
         stroke-width: 16px;
