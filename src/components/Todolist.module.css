@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content:top;
   box-sizing: border-box;
   width: 90vw;
   max-width: 420px;
@@ -22,6 +22,22 @@
   background-image: url("./assets/ToDoList.svg");
   background-repeat: no-repeat;
   background-size: 57dvh;
+}
+
+
+.addTaskBar {
+  font-family: Arial, sans-serif;  /*ska ändras*/
+  font-weight: bold;
+  height: 75px;
+  width: 300px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.inputField {
+  font-size: 110%;
+  color: black;
+
 }
 
 .addButton {
@@ -34,21 +50,10 @@
   margin-left: 3%;
 }
 
-.inputField {
-  font-size: 110%;
-  color: black;
-
-}
-
-.addTaskBar {
-  font-family: Arial, sans-serif;  /*ska ändras*/
-  font-weight: bold;
-}
 
 .ul{
   padding: 0;
 }
-
 
 
 .toDoList {
@@ -93,6 +98,7 @@
 }
 
 .assets {
+  
   /*position: relative;
   width: 393px;
   height: 852px;
@@ -101,7 +107,7 @@
  */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  margin-top: 50px;
   align-items: center;
   min-height: 93dvh;
   box-sizing: border-box;
@@ -110,4 +116,5 @@
   padding-bottom: 10px;
   
 }
+
 
