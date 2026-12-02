@@ -7,6 +7,8 @@ const red = "#FF7B7B";
 const black = "#000000";
 const orange = "#F29220";
 const brown = "#C1A081";
+const white = "#fcf3e6";
+const grey = "#535352";
 
 export const items = [
         {
@@ -21,7 +23,7 @@ export const items = [
             "filename": "headRound.svg",
             "type":"head",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 3,
@@ -42,49 +44,49 @@ export const items = [
             "filename": "noseDog.svg",
             "type":"nose",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [black]
         },
         {
             "id": 6,
             "filename": "tailDog.svg",
             "type":"tail",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 7,
             "filename": "earsPointy.svg",
             "type":"ears",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 8,
             "filename": "bodyBase.svg",
             "type":"body",
             "price":50,
-            "colors": [yellow, green, blue, purple, orange, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 9,
             "filename": "tailLion.svg",
             "type":"tail",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 10,
             "filename": "tailElephant.svg",
             "type":"tail",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 11,
             "filename": "noseFrog.svg",
             "type":"nose",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [black]
         },
         {
             "id": 12,
@@ -98,56 +100,56 @@ export const items = [
             "filename": "noseElephant.svg",
             "type":"nose",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 14,
             "filename": "bodyLion.svg",
             "type":"body",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 15,
             "filename": "earsLion.svg",
             "type":"ears",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 16,
             "filename": "earsElephant.svg",
             "type":"ears",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 17,
             "filename": "eyesBase.svg",
             "type":"eyes",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [black]
         },
         {
             "id": 18,
             "filename": "eyesSmile.svg",
             "type":"eyes",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [black]
         },
         {
             "id": 19,
             "filename": "eyesFrog.svg",
             "type":"eyes",
             "price":50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [black]
         },
         {
             "id": 20,
             "filename": "earsDog.svg",
             "type":"ears",
             "price": 50,
-            "colors": [yellow, green, blue, purple, pink, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 21,
@@ -182,7 +184,7 @@ export const items = [
             "filename": "headFox.svg",
             "type":"head",
             "price": 50,
-            "colors": [yellow, green, blue, purple, orange, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 26,
@@ -196,7 +198,7 @@ export const items = [
             "filename": "earsFox.svg",
             "type":"ears",
             "price": 50,
-            "colors": [yellow, green, blue, purple, orange, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 28,
@@ -210,7 +212,7 @@ export const items = [
             "filename": "headBear.svg",
             "type":"head",
             "price": 50,
-            "colors": [brown, green, blue, purple, orange, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 30,
@@ -224,14 +226,21 @@ export const items = [
             "filename": "earsBear.svg",
             "type":"ears",
             "price": 50,
-            "colors": [brown, green, blue, purple, orange, red]
+            "colors": [white, brown, grey, yellow, orange, green]
         },
         {
             "id": 32,
             "filename": "bodyBear.svg",
             "type":"body",
             "price": 50,
-            "colors": [brown, green, blue, purple, orange, red]
+            "colors": [white, brown, grey, yellow, orange, green]
+        },
+        {
+            "id": 33,
+            "filename": "tailFox.svg",
+            "type":"tail",
+            "price": 50,
+            "colors": [white, brown, grey, yellow, orange, green]
         }
 
 

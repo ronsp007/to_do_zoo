@@ -21,10 +21,10 @@ const equippedTypes: (ItemType)[] = [
     "body",
     "ears",
     "head",
-    "nose",
     "eyes",
     "hat",
-    "neckwear"
+    "neckwear",
+    "nose"
 ]
 
 // for displaying the character with all equipped items

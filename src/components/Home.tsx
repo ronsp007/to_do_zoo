@@ -9,7 +9,7 @@ export default function Home(){
   const { player } = usePlayer();
 
     return(
-       <div>
+       <div className={styles.livingroom}>
         <div className={generalStyles.coinbox}>
             <div className={generalStyles.coins}>
                 <img src={coin} alt="coin"/>

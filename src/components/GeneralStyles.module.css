@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css?family=Coiny');
+@import url('https://fonts.googleapis.com/css?family=Imprima');
+
 .mainContainer {
   display: flex;
   flex-direction: column;
@@ -41,10 +44,14 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
+    top: 0;
+    right: 0;
 }
 
 .header h1 {
     grid-column: 2;
+    font-family: 'Coiny', sans-serif;
+    color: rgb(0, 20, 88);
 }
 
 .coinbox {
@@ -64,6 +71,10 @@
     align-items: center;
     margin-bottom: 10px;
     margin-left: auto;
+}
+
+.coins h2 {
+    font-family: 'Imprima';
 }
 
 .coins img {
