@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css?family=Imprima');
 
 .mainDiv {
   /*
@@ -16,7 +17,7 @@
   box-sizing: border-box;
   width: 90vw;
   max-width: 420px;
-  height: 75dvh;
+  height: 73dvh;
   padding: 16px;
   border-radius: 20px;
   background-image: url("./assets/ToDoList.svg");
@@ -26,7 +27,7 @@
 
 
 .addTaskBar {
-  font-family: Arial, sans-serif;  /*ska ändras*/
+  font-family: 'Imprima';
   font-weight: bold;
   height: 75px;
   width: 300px;
@@ -35,6 +36,8 @@
 }
 
 .inputField {
+  font-family: 'Imprima';
+  font-size: 20px;
   font-size: 110%;
   color: black;
 
@@ -48,11 +51,15 @@
   padding: 10px;
   margin-top: 15%;
   margin-left: 3%;
+  font-family: 'Imprima';
+  font-size: 15px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 
 .ul{
-  padding: 0;
+  padding: 8px;
+  overflow-y: auto;
 }
 
 
@@ -63,6 +70,7 @@
   width: 280px;
   align-items: center;
   color: black;
+  font-family: 'Imprima';
 }
 
 .checkbox {
@@ -79,7 +87,9 @@
 
 .task {
   flex: 2;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Imprima';
+  font-size: 20px;
+  font-weight: bold;
   text-align: left;
   margin-left: 20px;
 }
@@ -95,6 +105,7 @@
   margin-left: 1%;
   margin-left: auto;
   font-size: 20px;
+  box-shadow: 0px 6px 7px rgba(0, 0, 0, 0.1);
 }
 
 .assets {
@@ -114,7 +125,6 @@
   padding: 0 10px;
   gap: 16px;
   padding-bottom: 10px;
-  
 }
 
 
