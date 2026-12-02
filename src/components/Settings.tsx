@@ -3,7 +3,7 @@ import styles from './Settings.module.css';
 
 import {useAuth} from "./Signup/AuthContext";
 import {useNavigate } from "react-router";
-
+import {LoginButtons} from "./Login";
 
 export default function Settings () {
 
@@ -14,6 +14,9 @@ export default function Settings () {
         <div className={styles.container}>
             <div className={styles.timer}>
                 <p>No user signed in!</p>
+                
+                {LoginButtons()}
+
             </div>
         </div>
     )
