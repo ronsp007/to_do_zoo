@@ -103,20 +103,20 @@ function Todolist() {
     return (
         <>
         <header className={generalStyles.header}>
-
-        </header>
-        
-        <div className={styles.assets} >
+            <h1> </h1>
             <div className={generalStyles.coinbox}>
                 <div className={generalStyles.coins}>
                     <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
                     <h2>{player.coins}</h2>
                 </div>
             </div>
-            
+        </header>
+        
+        
+        <div className={styles.assets}> 
+
             <div className={styles.mainDiv}>
-                
-                
+            
                 <div className={styles.addTaskBar}>
                     <input
                         className={styles.inputField}
@@ -165,8 +165,8 @@ function Todolist() {
                 </ul>
 
             </div>
-        
         </div>
+        
         
         </>
     );
