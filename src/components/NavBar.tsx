@@ -2,10 +2,10 @@ import styles from './NavBar.module.css';
 
 
 import {NavLink} from 'react-router';
-import homeIcon from './assets/homeIcon.svg';
-import ClosetIcon from './assets/ClosetIcon.svg';
+import HomeIcon from './assets/iconHome.svg?react';
+import ClosetIcon from './assets/iconCloset.svg?react';
 import ListIcon from './assets/Listicon.svg?react';
-import ClockIcon from './assets/ClockIcon.svg';
+import ClockIcon from './assets/iconClock.svg?react';
 
 export default function NavBar(){
 
@@ -13,7 +13,9 @@ export default function NavBar(){
         <nav className={styles.mainbar}>
 
             <NavLink to="/store">
-                <img src={ClosetIcon} alt="Closet"/>
+                {({ isActive }) => (
+                    <ClosetIcon className={isActive ? styles.activeIcon : styles.icon}/>
+                )}   
             
             </NavLink> {""}
 
@@ -24,11 +26,15 @@ export default function NavBar(){
             </NavLink> {""}
 
             <NavLink to="/home">
-                <img src={homeIcon} alt="Home" />
+                {({ isActive }) => (
+                    <HomeIcon className={isActive ? styles.activeIcon : styles.icon}/>
+                )}  
             </NavLink> {""}
 
             <NavLink to="/timer">
-                <img src={ClockIcon} alt="Timer" />
+                {({ isActive }) => (
+                    <ClockIcon className={isActive ? styles.activeIcon : styles.icon}/>
+                )}   
             </NavLink>
             <NavLink to="/settings">
                 Statistic
