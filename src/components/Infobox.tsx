@@ -4,7 +4,7 @@ import styles from './Infobox.module.css';
 
 
 function BackgroundMusic() {
-  const [current, setCurrent] = useState(0);
+
   const [isOpen, setIsOpen] = useState(false);
 
   return (

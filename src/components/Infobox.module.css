@@ -32,8 +32,8 @@
   align-items: center;
   max-height: 70dvh;
   overflow-y: auto;
-  background-color: #FBE1C2;
-  border: 7px dashed #F29220;
+  background-color: #FFDBDB;
+  border: 7px dashed #FF7B7B;
 }
 
 .hidden {
