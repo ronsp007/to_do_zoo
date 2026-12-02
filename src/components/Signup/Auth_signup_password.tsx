@@ -16,6 +16,7 @@ import stylesGeneral from "../GeneralStyles.module.css";
 function Register(){
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [username, setUsername] = useState("");
   const [error, setErrorMessage] = useState("");
   const [isRegistering, setIsRegistering] = useState(false);
 
@@ -40,7 +41,7 @@ function Register(){
 
         console.log("User created: ", userCredential.user);
 
-        const newUser = createDefaultUserData(email);
+        const newUser = createDefaultUserData(email, username);
 
         await set(
           ref(db, "users/" + userCredential.user.uid),
@@ -73,6 +74,12 @@ function Register(){
               placeholder="Email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+            />
+             <input className={styles.inputStyling}
+              type="username" 
+              placeholder="username" 
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
             />
 
             <input className={styles.inputStyling}

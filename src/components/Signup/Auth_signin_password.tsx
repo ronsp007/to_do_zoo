@@ -3,7 +3,6 @@ import {signInWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../../firebase";
 import React from "react";
 import { FirebaseError } from "firebase/app";
-import { Link } from "react-router";
 import { useNavigate } from "react-router";
 
 

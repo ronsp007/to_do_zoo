@@ -19,6 +19,7 @@ export default function Home(){
           <div className={styles.character}>
             <Character/>
           </div>
+          
          
        </div>
 

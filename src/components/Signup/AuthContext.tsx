@@ -19,7 +19,6 @@ export function AuthProvider({children}: {children: React.ReactNode})
 {
   console.log("Authprovider renderd");
 
-
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 

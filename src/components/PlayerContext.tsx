@@ -29,6 +29,7 @@ export type Player = {
     ownedItems: number[];
     equipped: EquippedItems;
     tasks: Task[];
+    numberOfTasksDone: number;
 };
 
 // creates type PlayerContextType containing Player and its functions
@@ -50,7 +51,7 @@ const PlayerContext = createContext<PlayerContextType | null>(null);
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     
     // sets the start values of player
-    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], tasks: [], equipped: {
+    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], tasks: [], numberOfTasksDone: 0, equipped: {
         head: {itemId: 2, color: 0},
         body: {itemId: 8, color: 0},
         eyes: {itemId: 17, color: 0},
@@ -141,6 +142,9 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
 
         setPlayer(prev => ({
             ...prev, 
+
+            numberOfTasksDone:
+                done ? prev.numberOfTasksDone - 1 : prev.numberOfTasksDone + 1,
 
             coins:
                 done ? prev.coins - 10 : prev.coins + 10,

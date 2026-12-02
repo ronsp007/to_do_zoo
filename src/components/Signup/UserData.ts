@@ -6,6 +6,7 @@ export function createDefaultPlayer(): Player {
             coins: 500,
             ownedItems: [2, 8, 17], 
             tasks: [],
+            numberOfTasksDone: 0,
             equipped: {
                 head: {itemId: 2, color: 0},
                 body: {itemId: 8, color: 0},
@@ -19,10 +20,10 @@ export function createDefaultPlayer(): Player {
     };
 }
 
-export function createDefaultUserData(email:string) {
+export function createDefaultUserData(email:string, username:string) {
     return {
         email,
-        
+        username,
         player: createDefaultPlayer(),
         
     };
