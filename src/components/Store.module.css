@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css?family=Imprima');
+
 body {
     background-color: rgb(197, 221, 237);
 }
@@ -50,7 +52,9 @@ body {
     background-color:#AEAEED;
     border: 0;
     border-radius: 15px;
-    padding: 10px;
+    padding: 8px;
+    font-family: 'Imprima';
+    font-size: 15px;
 }
 
 .accessorycategory button.active {
@@ -62,5 +66,7 @@ body {
     background-color:#c0c0c0;
     border: 0;
     border-radius: 10px;
-    padding: 7px;
+    padding: 8px;
+    font-family: 'Imprima';
+    font-size: 15px;
 }
