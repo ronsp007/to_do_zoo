@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css?family=Imprima');
 
 .purchase {
     background-color: #AEAEED;
@@ -7,6 +8,8 @@
     padding: 10px;
     margin-left: auto;
     margin-right: 20px;
+    font-family: 'Imprima';
+    font-size: 15px;
 }
 
 .unable {
@@ -17,12 +20,16 @@
     padding: 10px;
     margin-left: auto;
     margin-right: 20px;
+    font-family: 'Imprima';
+    font-size: 15px;
 }
 
 .image {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     padding: 5%;
+    padding-top: 20px;
+    padding-bottom: 20px;
 }
 
 .itembox {
