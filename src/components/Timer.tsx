@@ -7,6 +7,8 @@ import { usePlayer } from './PlayerContext';
 import generalStyles from './GeneralStyles.module.css';
 import coin from './assets/coin.svg';
 
+const pointSound = new Audio('/Sounds/points.mp3');
+
 function Timer() {
   const [newPoints, setNewPoints] =useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -19,6 +21,10 @@ function Timer() {
   const [points, setPoints] = useState(0); //Poäng som användaren har tjänat in genom att låta timern räkna upp
   const [watchType, setWatchType] = useState('countUp'); //Typ av timer, antingen "countUp" eller "countDown"
   const [countdownTime, setCountdownTime] = useState(500); //Tid som timern ska räkna ner från, i millisekunder
+
+
+  
+
 
   useEffect(() => {
     {
@@ -84,6 +90,7 @@ function Timer() {
           const earned = Math.floor(elapsedTime / 1000);
           setPoints((prevPoints) => prevPoints + earned);
           addCoins(earned);
+          pointSound.play();
           //setCurrency((prev) => prev + earned);
           setNewPoints(earned);
           triggerAnimation();
