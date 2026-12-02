@@ -97,6 +97,10 @@ function Todolist() {
 
     return (
         <>
+        <header className={generalStyles.header}>
+
+        </header>
+        
         <div className={styles.assets} >
             <div className={generalStyles.coinbox}>
                 <div className={generalStyles.coins}>
@@ -158,6 +162,7 @@ function Todolist() {
             </div>
         
         </div>
+        
         </>
     );
 }
