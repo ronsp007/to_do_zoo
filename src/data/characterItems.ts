@@ -248,6 +248,27 @@ export const items = [
             "type":"neckwear",
             "price": 50,
             "colors": [yellow, green, blue, purple, pink, red]
+        },
+        {
+            "id": 35,
+            "filename": "bodyElephant.svg",
+            "type":"body",
+            "price": 50,
+            "colors": [white, brown, grey, yellow, orange, green]
+        },
+        {
+            "id": 36,
+            "filename": "earsBunny.svg",
+            "type":"ears",
+            "price": 50,
+            "colors": [white, brown, grey, yellow, orange, green]
+        },
+        {
+            "id": 37,
+            "filename": "noseBunny.svg",
+            "type":"nose",
+            "price": 50,
+            "colors": [black]
         }
 
 
