@@ -6,6 +6,7 @@ import HomeIcon from './assets/iconHome.svg?react';
 import ClosetIcon from './assets/iconCloset.svg?react';
 import ListIcon from './assets/Listicon.svg?react';
 import ClockIcon from './assets/iconClock.svg?react';
+import SettingsIcon from './assets/Settingswheel.svg?react';
 
 export default function NavBar(){
 
@@ -37,7 +38,9 @@ export default function NavBar(){
                 )}   
             </NavLink>
             <NavLink to="/settings">
-                Statistic
+                {({ isActive }) => (
+                    <SettingsIcon className={isActive ? styles.activeIcon : styles.icon}/>
+                )} 
             </NavLink> 
              {/*
                 

@@ -241,6 +241,13 @@ export const items = [
             "type":"tail",
             "price": 50,
             "colors": [white, brown, grey, yellow, orange, green]
+        },
+        {
+            "id": 34,
+            "filename": "neckwearHeart.svg",
+            "type":"neckwear",
+            "price": 50,
+            "colors": [yellow, green, blue, purple, pink, red]
         }
 
 
