@@ -83,6 +83,11 @@ function Todolist() {
 
     }
 
+    function handleAddTask(){
+         addTask(newTask);
+         setNewTask("");
+    }
+
 
     // for animating coins
     const { player, addTask, deleteTask, checkedTask } = usePlayer();
@@ -121,7 +126,7 @@ function Todolist() {
                         onChange={(event) => setNewTask(event.target.value)}/>
                     <button
                         className={styles.addButton}
-                        onClick={() => addTask(newTask)}>
+                        onClick={() => handleAddTask()}>
                         Add
                     </button>
 
