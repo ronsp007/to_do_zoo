@@ -234,6 +234,13 @@ export const items = [
             "type":"body",
             "price": 50,
             "colors": [white, brown, grey, yellow, orange, green]
+        },
+        {
+            "id": 33,
+            "filename": "tailFox.svg",
+            "type":"tail",
+            "price": 50,
+            "colors": [white, brown, grey, yellow, orange, green]
         }
 
 
