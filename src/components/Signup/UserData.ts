@@ -5,6 +5,7 @@ export function createDefaultPlayer(): Player {
         return {
             coins: 500,
             ownedItems: [2, 8, 17], 
+            tasks: [],
             equipped: {
                 head: {itemId: 2, color: 0},
                 body: {itemId: 8, color: 0},

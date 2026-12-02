@@ -17,11 +17,18 @@ function Register(){
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setErrorMessage] = useState("");
+  const [isRegistering, setIsRegistering] = useState(false);
 
   const navigate = useNavigate();
 
   const handleRegister = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    console.log("REGISTER START");
     e.preventDefault();
+
+    if(isRegistering){
+      return;
+    }
+    setIsRegistering(true);
 
     try {
       const userCredential =
@@ -49,6 +56,8 @@ function Register(){
         setErrorMessage(getFirebaseErrorMessage(error.code));
       }
       
+    } finally{
+      setIsRegistering(false);
     }
   };
 

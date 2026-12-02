@@ -9,7 +9,6 @@ import {db} from "../firebase";
 
 import {createDefaultPlayer} from "./Signup/UserData";
 
-
 // creates type EquippedItems, K is type of item like hat etc, color is stored as an index
 type EquippedItems = { 
     [K in ItemType] : {
@@ -18,11 +17,18 @@ type EquippedItems = {
     };
 };
 
+type Task = {
+  id: number; 
+  label: string;
+  done: boolean;
+}
+
 // creates type Player
 export type Player = {
     coins: number;
     ownedItems: number[];
     equipped: EquippedItems;
+    tasks: Task[];
 };
 
 // creates type PlayerContextType containing Player and its functions
@@ -33,6 +39,10 @@ type PlayerContextType = {
     equipItem: (itemId: number | null, type: keyof EquippedItems) => void;
     setItemColor: ( type: keyof EquippedItems, color: number ) => void;
     addCoins: (amount:number) => void;
+
+    addTask: (label:string) => void;
+    deleteTask: (taskId:number) => void;
+    checkedTask: (taskId:number, done:boolean) => void; 
 };
 
 const PlayerContext = createContext<PlayerContextType | null>(null);
@@ -40,7 +50,7 @@ const PlayerContext = createContext<PlayerContextType | null>(null);
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     
     // sets the start values of player
-    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], equipped: {
+    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], tasks: [], equipped: {
         head: {itemId: 2, color: 0},
         body: {itemId: 8, color: 0},
         eyes: {itemId: 17, color: 0},
@@ -52,7 +62,6 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     },});
 
     const [loading, setLoading] = useState(true);
-    //const [hasLoadedPlayer, setHasLoadedPlayer] = useState(false);
     const [loadedUserId, setLoadedUserId] = useState<string | null>(null)
 
    //gets the current signed in user 
@@ -67,7 +76,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         console.log("Player before loading:", player);
 
         //setHasLoadedPlayer(false);
-        setPlayer(createDefaultPlayer()); //resets player state
+        //setPlayer(createDefaultPlayer()); //resets player state
 
         const playerRef = ref(db, "users/" + user.uid + "/player");
 
@@ -77,7 +86,10 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
                 console.log("Firebase player data", data);
 
                 if (data) {
-                    setPlayer(data);
+                    setPlayer({
+                        ...createDefaultPlayer(),
+                        ...data,
+                    });
                 }
                 setLoadedUserId(user.uid);
                 setLoading(false);
@@ -98,6 +110,54 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
         );
     }, [player, user, loadedUserId]);
 
+
+    function addTask(label:string) {
+        if (label.trim() !== "") {
+           const task: Task = {
+            id: Date.now(),
+            label: label,
+            done: false
+           };
+            
+             setPlayer((prev) => ({
+            ...prev, 
+            tasks:[...prev.tasks, task],
+            }));
+        }
+    }
+
+    function deleteTask(taskId: number) {
+
+        setPlayer((prev) => ({
+            ...prev, 
+            tasks: prev.tasks.filter(
+                task => task.id !== taskId,
+            ),
+        }))
+    }
+
+    function checkedTask(taskId: number, done:boolean) {
+
+        setPlayer(prev => ({
+            ...prev, 
+
+            coins:
+                done ? prev.coins - 10 : prev.coins + 10,
+
+            tasks: prev.tasks.map(task => {
+                if(task.id === taskId){
+                    return{
+                        ...task,
+                        done: !task.done
+                    };
+                } else{
+                    return task;
+                }
+            }),
+        }))
+
+
+    }
 
     // for buying an item
     function buyItem( itemId: number, price: number) {
@@ -133,7 +193,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
 
     // makes context available to other components inside provider
     return (
-        <PlayerContext.Provider value={{ player, loading, buyItem, equipItem, setItemColor, addCoins }}>
+        <PlayerContext.Provider value={{ player, loading, buyItem, equipItem, setItemColor, addCoins, addTask, deleteTask, checkedTask }}>
             {children}
         </PlayerContext.Provider>
     );

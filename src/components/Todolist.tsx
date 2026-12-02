@@ -10,25 +10,18 @@ import coin from './assets/coin.svg';
 
 //import ToDoList from "./assets/ToDoList.svg";
 
-interface Task {
+/*
+type Task = {
   id: number; 
   label: string;
   done: boolean;
-}
+}*/
 
 function Todolist() {
-
-    
-
-    const [tasks, setTasks] = useState<Task[]>([]);
     const [newTask, setNewTask] = useState<string>("");
-
-    const {addCoins}= usePlayer();
-
     console.log(newTask);
-    console.log(tasks);
 
-    
+    /*
     function addTask() {
         if (newTask.trim() !== "") {
            const task: Task = {
@@ -78,12 +71,21 @@ function Todolist() {
    //      if(tasks.done) {
 
     //     }
-
+    */
 
    // }
+    function handleCheckBox(id:number, done:boolean){
+        if(!done){
+            triggerAnimation();
+        }
+
+        checkedTask(id, done);
+
+    }
+
 
     // for animating coins
-    const { player } = usePlayer();
+    const { player, addTask, deleteTask, checkedTask } = usePlayer();
     const [animate, setAnimate] = useState(false);
     function triggerAnimation() {
         setAnimate(true);
@@ -115,20 +117,20 @@ function Todolist() {
                         onChange={(event) => setNewTask(event.target.value)}/>
                     <button
                         className={styles.addButton}
-                        onClick={addTask}>
+                        onClick={() => addTask(newTask)}>
                         Add
                     </button>
 
                 </div>
 
                 <ul className={styles.ul}>
-                    {tasks.map((task) =>
+                    {player.tasks.map((task) =>
                         <li className={styles.toDoList} key={task.id}>
                             <input
                                 type="checkbox"
                                 className={styles.checkbox}
                                 checked={task.done}
-                                onChange={() => checkedTask(task.id, task.done)}>
+                                onChange={() => handleCheckBox(task.id, task.done)}>
                             </input>
                             <span className={styles.task}
                                 style={{
