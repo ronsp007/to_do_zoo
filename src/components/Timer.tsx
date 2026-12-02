@@ -45,6 +45,7 @@ function Timer() {
           setPoints((prevPoints) => prevPoints + earned);
           addCoins(earned);
           triggerAnimation();
+          pointSound.play();
           //setCurrency((prev) => prev + earned);
           setElapsedTime(0);
           setNewPoints(earned);
@@ -167,22 +168,20 @@ function Timer() {
   return (
     <>
       {/*Allt ovantför vita rutan*/}
-      <header className={styles.topBar}>
-        <button onClick={reset}>Reset</button>
-        <p className={styles.points}>Points: {points}</p>
-      </header>
-
-      <div className={generalStyles.coinbox}>
-            <div className={generalStyles.coins}>
-                <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
-                <h2>{player.coins}</h2>
+        <div className={generalStyles.header}>
+            <h1>Timer</h1>
+            <div className={generalStyles.coinbox}>
+                <div className={generalStyles.coins}>
+                    <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
+                    <h2>{player.coins}</h2>
+                </div>
             </div>
         </div>
 
       {/*Main innehåller vita rutan och focusknappen, section är den vita rutan*/}
       <main className={styles.container}>
         <section className={styles.timer}>
-          <h1 className={styles.timerHeader}>Timer</h1>
+          {/*<h1 className={styles.timerHeader}>Timer</h1>*/}
 
           {/*Popup for currency earned*/}
           <div className ={styles.pointsPopup}> 
@@ -257,14 +256,14 @@ function Timer() {
             </button>
           </nav>
 
-
+        <button onClick={handleStartStorp} className={styles.focusButton}>
+          {isRunning ? 'Done' : 'Start'}
+        </button>
 
         </section>
 
         {/*Foucus knappen*/}
-        <button onClick={handleStartStorp} className={styles.focusButton}>
-          {isRunning ? 'Done' : 'Focus'}
-        </button>
+
       </main>
     </>
   );

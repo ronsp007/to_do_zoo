@@ -22,7 +22,7 @@ function BackgroundMusic() {
         🎵
       </button>
 
-      {/* Penelen med inställningar för musiken, är öppen eller stängd beroende på tillstånd */}
+      {/* Penelen med inställningar för musiken, är öppen eller stängd beroende på tillstånd, skriver ut knapparna för låtval på liknande sätt som länderna i lab1 */}
       <div className={`${styles.panel} ${isOpen ? '' : styles.hidden}`}>
         <div className={styles.trackButtons}>
           {tracks.map((track, i) => (

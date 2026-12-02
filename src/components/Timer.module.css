@@ -3,8 +3,21 @@ body {
   background-color: #c5dded;
 }
 
-.container {
+.main {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 93dvh;
+  height: 90dvh;
+  box-sizing: border-box;
+  padding: 0 10px;
+  gap: 16px;
+  padding-bottom: 10px;
+}
+
+
+/*  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -12,8 +25,20 @@ body {
   box-sizing: border-box;
   padding: 0 10px;
   gap: 16px;
-  padding-bottom: 10px;
+  padding-bottom: 10px;*/
+.container {
+    background-color: #EAEAFB ;
+    width: 90dvw;
+    border-radius: 20px;
+    border: 5px dashed #AEAEED;
+    margin: 0 auto; 
+    height: 80dvh;
+    margin-bottom: 70px;
+    margin-top: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
+
+
 
 .timer {
   display: flex;
@@ -21,12 +46,14 @@ body {
   align-items: center;
   justify-content: space-evenly;
   box-sizing: border-box;
-  width: 90vw;
-  max-width: 420px;
-  height: 66dvh;
+  width: 90dvw;
+  /*max-width: 90dvw;*/
+  /*height: 66dvh;*/
+  height:80dvh;
   padding: 16px;
   border-radius: 20px;
-  background-color: white;
+  background-color: #eeeef3;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .display {
@@ -37,6 +64,8 @@ body {
   padding: 30px 18px;
   border: 2px solid hsl(0, 0%, 30%);
   border-radius: 10px;
+  background-color: white;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .points {
@@ -86,6 +115,7 @@ body {
   gap: 8px;
   width: 100%;
   justify-content: center;
+  margin-bottom: 50px;
 }
 
 .watchTypeButton {
@@ -100,6 +130,7 @@ body {
   background-color: #e3e3e3; /* ljusare = ej vald */
   transition: background-color 0.3s ease;
   max-width: 30dvw;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .watchTypeButton.selected {
@@ -116,6 +147,7 @@ body {
   background-color: #aeaeed;
   min-width: 60dvw;
   max-width: 420px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .timerTimeButtons {
