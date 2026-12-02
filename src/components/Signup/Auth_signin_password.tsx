@@ -43,8 +43,12 @@ function Login(){
   };
 
   return ( 
-    <div className={stylesGeneral.mainContainer}>
+    <div className={stylesGeneral.mainContainer}>   
+    
       <div className={stylesGeneral.whiteBoxContainer}>
+          <div>
+            <h1 className={stylesLogin.header}>Sign in</h1>
+          </div>
           <form className={styles.formContainer} onSubmit={handleLogin}>
             <input className={styles.inputStyling}
               type="email" 
@@ -59,14 +63,20 @@ function Login(){
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <button className={stylesLogin.loginButton} type="submit"> Login</button>
+             <div className={styles.buttonContainer}>
+                <div className={styles.backButton}>
+                    <button className={stylesLogin.loginButton} onClick={() => navigate("/")}>Back</button>
+                </div>
+                <button className={stylesLogin.loginButton} type="submit"> Login</button>
+             </div>
+           
           </form>
           <p className={styles.errorMessage}>{error}</p>
 
-          <Link to="/">
-            <p>Back</p>
-          </Link>
+           
+          
       </div>
+     
     </div>
 
   )

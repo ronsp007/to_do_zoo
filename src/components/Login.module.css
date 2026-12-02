@@ -1,33 +1,27 @@
-.standardButton {
-    background-color: rgb(160, 173, 173);
-    cursor: pointer;
-    border-radius: 3ch; 
-    padding: 2%;
-    padding-left: 5%;
-    padding-right: 5%;
-    font-size: 16px;
 
-}
-.standardButton:hover {
-    background-color: rgb(158, 91, 107);
-    color: white;
-}
 
 .loginButton {
+    justify-content: space-around;
     background-color: rgb(227, 231, 231);
-    cursor: pointer;
-    border-radius: 1ch; 
-    
-   
-    font-size: 16px;
-}
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 10px;
+    color: black;
+    background-color: #C5DDED; /* ljusare = ej vald */
+    max-width: 30dvw;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 
-.loginButton:hover{
-    background-color: rgb(91, 158, 127);
-    color: white;
 }
 
 .loginDiv{
     display: flex;
-    gap:10%;
+    width: 50%;
+    justify-content: space-evenly;
+}
+
+.header {
+    font-family: 'Coiny', sans-serif;
+    justify-content: center;
 }

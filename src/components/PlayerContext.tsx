@@ -123,6 +123,7 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
             ...prev, 
             tasks:[...prev.tasks, task],
             }));
+
         }
     }
 

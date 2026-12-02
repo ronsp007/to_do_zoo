@@ -1,8 +1,9 @@
 
 
 import { Link } from "react-router"; // Om man importar från react-router, kör npm install react-router i terminal
-import styles from "./Login.module.css";
 import stylesGeneral from "./GeneralStyles.module.css";
+import styles from "./Login.module.css";
+
 
 
 
@@ -26,8 +27,9 @@ export default function StartPage(){
       <div className={stylesGeneral.mainContainer}>
         <div className={stylesGeneral.whiteBoxContainer}>
 
-          <h1>Welcome!</h1>
-          
+          <div className={styles.loginDiv}>
+            <h1 className={styles.header}>Welcome!</h1>
+          </div>
           {LoginButtons()}
         
 

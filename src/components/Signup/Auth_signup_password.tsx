@@ -64,6 +64,9 @@ function Register(){
   return ( 
     <div className={stylesGeneral.mainContainer}>
       <div className={stylesGeneral.whiteBoxContainer}>
+          <div>
+            <h1 className={stylesLogin.header}>Register</h1>
+          </div>
          <form className={styles.formContainer} onSubmit={handleRegister}>
             <input className={styles.inputStyling}
               type="email" 
@@ -78,13 +81,17 @@ function Register(){
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <button className={stylesLogin.loginButton} type="submit"> Register</button>
+            <div className={styles.buttonContainer}>
+                <div className={styles.backButton}>
+                    <button className={stylesLogin.loginButton} onClick={() => navigate("/")}>Back</button>
+                </div>
+                <button className={stylesLogin.loginButton} type="submit"> Register</button>
+            </div>
+           
           </form>
             <p className={styles.errorMessage}>{error}</p>
 
-            <Link to="/">
-              <p>Back</p>
-          </Link>
+           
       </div>
     </div>
 
