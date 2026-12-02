@@ -10,4 +10,6 @@
 .livingroom{
     height: 100%;
     background-image: url("./assets/BackgroundHallway.svg");
+    background-size: cover;
+
 }
