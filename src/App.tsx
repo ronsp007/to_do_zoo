@@ -15,6 +15,7 @@ import Login from './components/Signup/Auth_signin_password.tsx';
 import Timer from './components/Timer';
 import Settings from './components/Settings.tsx';
 import BackgroundMusic from './components/BackgroundMusic';
+import Infobox from './components/Infobox';
 
 import { AuthProvider } from "./components/Signup/AuthContext.tsx";
 import { PlayerProvider } from './components/PlayerContext';
@@ -50,6 +51,7 @@ function MainApp() {
      <>
         <BrowserRouter>
         <BackgroundMusic />
+        <Infobox />
             <Routes>
               <Route path="/" element ={<StartPage/>} />
               <Route path="/login" element={<Login/>} />
