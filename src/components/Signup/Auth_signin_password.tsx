@@ -1,3 +1,10 @@
+
+/**
+ * Inlognings sidan:
+ * pratar med med Authentication för att se att användaren existerar och sen loggas man in
+ * I slutet finns en funktion för felmedelande vid inskrivning
+ */
+
 import { useState } from "react";
 import {signInWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../../firebase";
@@ -5,17 +12,14 @@ import React from "react";
 import { FirebaseError } from "firebase/app";
 import { useNavigate } from "react-router";
 
-
 import styles from "./Auth_styles.module.css";
 import stylesGeneral from "../GeneralStyles.module.css";
 import stylesLogin from "../Login.module.css";
-
 
 function Login(){
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setErrorMessage] = useState("");
-
   const navigate = useNavigate();
 
   const handleLogin = async (e: React.SyntheticEvent<HTMLFormElement>) => {

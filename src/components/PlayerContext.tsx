@@ -4,7 +4,7 @@ import type { ItemType } from "../types/CharacterItem";
 import { useAuth } from "./Signup/AuthContext";
 
 import { useEffect } from "react";
-import { onValue,ref,update } from "firebase/database";
+import { onValue,ref,off,update } from "firebase/database";
 import {db} from "../firebase";
 
 import {createDefaultPlayer} from "./Signup/UserData";
@@ -51,60 +51,53 @@ const PlayerContext = createContext<PlayerContextType | null>(null);
 export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
     
     // sets the start values of player
-    const [player, setPlayer] = useState<Player>({coins: 500, ownedItems: [2, 8, 17], tasks: [], numberOfTasksDone: 0, equipped: {
-        head: {itemId: 2, color: 0},
-        body: {itemId: 8, color: 0},
-        eyes: {itemId: 17, color: 0},
-        ears: {itemId: null, color: 0},
-        nose: {itemId: null, color: 0},
-        tail: {itemId: null, color: 0},
-        hat: {itemId: null, color: 0}, 
-        neckwear:{itemId: null, color: 0},      
-    },});
+    const [player, setPlayer] = useState<Player>(createDefaultPlayer()); //createDefaultPlayer ligger Signup/Userdata
 
     const [loading, setLoading] = useState(true);
     const [loadedUserId, setLoadedUserId] = useState<string | null>(null)
 
-   //gets the current signed in user 
-    const {user} = useAuth();
+    const {user} = useAuth();    //gets the current signed in user 
     console.log("\nCurrent user: ", user?.email, "\n");
 
-    useEffect(() => {
-        if(!user){
+    //hämtar datan för spelaren från databasen
+    useEffect(() => { 
+
+        if(!user){ //kontrollerar om en användare är inloggad
             setLoading(false);
             return;
         }
-        console.log("Player before loading:", player);
+    
+        const playerRef = ref(db, "users/" + user.uid + "/player"); //referens till datan för användaren
 
-        //setHasLoadedPlayer(false);
-        //setPlayer(createDefaultPlayer()); //resets player state
-
-        const playerRef = ref(db, "users/" + user.uid + "/player");
-
-        const unsubscribe = onValue(
-            playerRef, (snapshot) => {
-                const data = snapshot.val();
-                console.log("Firebase player data", data);
+        onValue(playerRef, (snapshot) => { //onValue kollar på datan i databasen där playerRef pekar, snapshot representerar datan på databasen
+                const data = snapshot.val(); //hämtar datan, sparas i data
+                //console.log("Firebase player data", data);
 
                 if (data) {
                     setPlayer({
-                        ...createDefaultPlayer(),
-                        ...data,
+                        //ger default värderna så att alla variabler finns med till spelaren lokalt 
+                        ...createDefaultPlayer(), //för att säkerställa att gamla användare får med nya variabler.
+                        ...data, //skriver över informationen som finns med det som är sparat på databasen
                     });
                 }
-                setLoadedUserId(user.uid);
+                setLoadedUserId(user.uid); //sparar vilken användardata som är laddad
                 setLoading(false);
             }
-        );        
-    }, [user]);
+        ); 
 
-    useEffect(()=>{
-        if(!user){
-            return;
-        }
+        return () => { //tar bort lyssnare
+            off(playerRef);
+        };
+
+    }, [user]); //Dependancy-array, när user(inloggad användare) ändras så körs funktionen
+
+    //autosparing, när player, user, loadedUserID ändras så sparas datan
+    useEffect(()=>{ 
+        //Kollar först att någon är inloggad och att det stämmer överens med datan som är lokalt sparad för player
+        if(!user) return;
         if(loadedUserId !== user.uid) return;
 
-        console.log("Saving player for: ", user.email);
+        //console.log("Saving player for: ", user.email);
 
         update(
             ref(db, "users/" + user.uid), {player}

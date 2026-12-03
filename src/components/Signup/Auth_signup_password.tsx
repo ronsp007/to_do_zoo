@@ -1,15 +1,22 @@
+
+/**
+ * Registrerings sidan:
+ * pratar med UserData för att få standarvärden när en ny användare skapas
+ * Authenticator från firebase används för att skapa nya användaren 
+ * Firebase databas sparar den nya profilen på 
+ * I slutet finns en funktion för felmedelande vid inskrivning
+ */
+
 import { useState } from "react";
 import React from "react";
-
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import {auth, db} from "../../firebase";
+import { auth, db} from "../../firebase";
 import { ref,set} from "firebase/database";
 import { FirebaseError } from "firebase/app";
-
-import styles from "./Auth_styles.module.css";
 import { useNavigate } from "react-router";
 import { createDefaultUserData } from "./UserData";
 
+import styles from "./Auth_styles.module.css";
 import stylesLogin from "../Login.module.css";
 import stylesGeneral from "../GeneralStyles.module.css";
 
@@ -22,9 +29,8 @@ function Register(){
 
   const navigate = useNavigate();
 
-  const handleRegister = async (e: React.SyntheticEvent<HTMLFormElement>) => {
-    console.log("REGISTER START");
-    e.preventDefault();
+  const handleRegister = async (e: React.SyntheticEvent<HTMLFormElement>) => { //react event system av typen <form>
+    e.preventDefault(); //hindrar att sidan laddas om helt när man skickar in formuläret 
 
     if(isRegistering){
       return;
@@ -38,14 +44,12 @@ function Register(){
           email,
           password
         );
-
-        await updateProfile(
+        await updateProfile( //skickar med username i user (från authentication)
           userCredential.user,
           {
             displayName: username
           }
         )
-
         console.log("User created: ", userCredential.user);
 
         const newUser = createDefaultUserData(email, username);
@@ -54,9 +58,6 @@ function Register(){
           ref(db, "users/" + userCredential.user.uid),
           newUser
         );
-
-
-
         navigate("/home");
 
     } catch (error) {
