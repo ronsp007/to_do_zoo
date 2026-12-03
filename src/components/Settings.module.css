@@ -50,3 +50,9 @@
   color: black;
   font-size: 2ch;
 }
+
+.header {
+  font-family: 'Coiny', sans-serif;
+  justify-content: center;
+  line-height: 100%;
+}

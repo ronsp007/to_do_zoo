@@ -1,13 +1,13 @@
 import { useState } from "react";
 import React from "react";
 
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import {auth, db} from "../../firebase";
 import { ref,set} from "firebase/database";
 import { FirebaseError } from "firebase/app";
 
 import styles from "./Auth_styles.module.css";
-import { Link,useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { createDefaultUserData } from "./UserData";
 
 import stylesLogin from "../Login.module.css";
@@ -39,6 +39,13 @@ function Register(){
           password
         );
 
+        await updateProfile(
+          userCredential.user,
+          {
+            displayName: username
+          }
+        )
+
         console.log("User created: ", userCredential.user);
 
         const newUser = createDefaultUserData(email, username);
@@ -47,6 +54,8 @@ function Register(){
           ref(db, "users/" + userCredential.user.uid),
           newUser
         );
+
+
 
         navigate("/home");
 

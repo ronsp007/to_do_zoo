@@ -4,6 +4,7 @@ import styles from './Settings.module.css';
 import {useAuth} from "./Signup/AuthContext";
 import {useNavigate } from "react-router";
 import {LoginButtons} from "./Login";
+import { usePlayer } from './PlayerContext';
 
 
 
@@ -12,6 +13,7 @@ import {LoginButtons} from "./Login";
 export default function Settings () {
 
     const {user, logout} = useAuth();
+    const { player } = usePlayer();
     const navigate = useNavigate();
 
 
@@ -26,6 +28,7 @@ export default function Settings () {
         </div>
     )
 
+
     async function handleButtonClick(){
 
         if(!user) return; 
@@ -38,7 +41,9 @@ export default function Settings () {
     return(
        <div className={styles.container}>
             <div className={styles.timer}>
-                <p className={styles.text}>Account: {user.email}</p>
+                <h1 className={styles.header}>Keep up the work {user?.displayName}!</h1>
+                <p className={styles.text}>Email: {user.email}</p>
+                <p className={styles.text}>Number of tasks done: {player.numberOfTasksDone}</p>
                 <button className={styles.standardButton} onClick={handleButtonClick}>Logout</button>
             </div>
        </div>
