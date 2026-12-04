@@ -5,5 +5,5 @@ import { defineConfig } from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), svgr()],
-  base: "/to_do_zoo",
+  base: "/to_do_zoo/",
 });
