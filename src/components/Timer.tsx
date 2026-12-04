@@ -18,7 +18,6 @@ function Timer() {
   const [elapsedTime, setElapsedTime] = useState(0); //Tid som gått sedan timern startades
   const intervalIdRef = useRef<number | null>(null); //Referens till intervallet som körs för att uppdatera tiden
   const startTimeRef = useRef<number>(0); //Referens till tiden när timern startades
-  const [points, setPoints] = useState(0); //Poäng som användaren har tjänat in genom att låta timern räkna upp
   const [watchType, setWatchType] = useState('countUp'); //Typ av timer, antingen "countUp" eller "countDown"
   const [countdownTime, setCountdownTime] = useState(500); //Tid som timern ska räkna ner från, i millisekunder
 
@@ -42,7 +41,6 @@ function Timer() {
           setIsRunning(false);
 
           const earned = Math.floor(elapsedTime / 1000);
-          setPoints((prevPoints) => prevPoints + earned);
           addCoins(earned);
           triggerAnimation();
           pointSound.play();
@@ -89,7 +87,6 @@ function Timer() {
     setIsRunning(false);
     if (watchType === 'countUp') {
           const earned = Math.floor(elapsedTime / 1000);
-          setPoints((prevPoints) => prevPoints + earned);
           addCoins(earned);
           pointSound.play();
           //setCurrency((prev) => prev + earned);
@@ -99,12 +96,7 @@ function Timer() {
     setElapsedTime(0);
   }
 
-  function reset() {
-    setElapsedTime(0);
-    setIsRunning(false);
-    setPoints(0); // Reset points to 0
-    setCountdownTime(0); // Reset countdown time to 0
-  }
+  
 
   function formatTime(ms: number) {
     {

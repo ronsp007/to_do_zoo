@@ -34,7 +34,7 @@ export default function Settings () {
         if(!user) return; 
 
         await logout();
-        navigate("/");
+        navigate("/to_do_zoo/");
 
     }
 
