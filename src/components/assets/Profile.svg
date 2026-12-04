@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lager_2" data-name="Lager 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436.19 476.16">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #bbc7ef;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 10px;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="218.1" cy="133.94" r="128.94"/>
+  <path class="cls-1" d="M430.24,471.16c-18.02-103.05-108.47-178.8-212.83-178.47-103.86.33-193.53,75.92-211.47,178.47h424.29Z"/>
+</svg>
