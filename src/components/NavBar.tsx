@@ -26,7 +26,7 @@ export default function NavBar(){
                 )}    
             </NavLink> {""}
 
-            <NavLink to="/home">
+            <NavLink to="/to_do_zoo/home">
                 {({ isActive }) => (
                     <HomeIcon className={isActive ? styles.activeIconHome : styles.iconHome}/>
                 )}  
