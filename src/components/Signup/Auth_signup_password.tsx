@@ -58,7 +58,7 @@ function Register(){
           ref(db, "users/" + userCredential.user.uid),
           newUser
         );
-        navigate("/home");
+        navigate("/to_do_zoo/home");
 
     } catch (error) {
       console.log("Fel!  ", error);

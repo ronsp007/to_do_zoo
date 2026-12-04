@@ -34,7 +34,7 @@ function Login(){
         );
 
         console.log("Loged in user: ", userCredential.user);
-        navigate("/home");
+        navigate("/to_do_zoo/home");
 
     } catch (error) {
       //console.error("Error with registratio: ", error);
