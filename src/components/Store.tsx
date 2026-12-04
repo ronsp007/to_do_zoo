@@ -47,7 +47,7 @@ function Store() {
     }
     
   return (
-    <div>
+    <>
         {/*<div className={styles.storecategory}>
             <button>Figur</button>
             <button>Rum</button>
@@ -61,7 +61,7 @@ function Store() {
                 </div>
             </div>
         </div>
-        <div className={styles.store}>
+        <div className={generalStyles.pageContainer} style={{backgroundColor: 'rgb(255, 243, 209)'}}>
             <div className={styles.accessorycategory}>
                 {/* goes through categories and displays buttons at the top */}
                 {(Object.keys(categoryLabels) as ItemType[]).map((category) => (
@@ -81,7 +81,7 @@ function Store() {
                 {!nonRemovableCategories.includes(selectedCategory) && (<button onClick={() => equipItem(null, selectedCategory)} className={styles.remove}>Remove</button>)}
             </div>
         </div>
-    </div>   
+    </>   
   );
 }
 
