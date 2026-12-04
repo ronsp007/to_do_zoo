@@ -24,19 +24,15 @@ export function LoginButtons(){
 
 export default function StartPage(){
     return(
-      <div className={stylesGeneral.mainContainer}>
-        <div className={stylesGeneral.whiteBoxContainer}>
-
+      
+        <div className={styles.pageContainer} >
+          <h1 className={styles.header}>Welcome!</h1>
+      
           <div className={styles.loginDiv}>
-            <h1 className={styles.header}>Welcome!</h1>
+            {LoginButtons()}
           </div>
-          {LoginButtons()}
-        
 
         </div>
-       
-
-      </div>
 
     );
 
