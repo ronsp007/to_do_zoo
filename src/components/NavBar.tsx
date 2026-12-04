@@ -13,14 +13,14 @@ export default function NavBar(){
     return(
         <nav className={styles.mainbar}>
 
-            <NavLink to="/store">
+            <NavLink to="/to_do_zoo/store">
                 {({ isActive }) => (
                     <ClosetIcon className={isActive ? styles.activeIcon : styles.icon}/>
                 )}   
             
             </NavLink> {""}
 
-            <NavLink to="/todo">
+            <NavLink to="/to_do_zoo/todo">
                 {({ isActive }) => (
                     <ListIcon className={isActive ? styles.activeIcon : styles.icon}/>
                 )}    
@@ -32,12 +32,12 @@ export default function NavBar(){
                 )}  
             </NavLink> {""}
 
-            <NavLink to="/timer">
+            <NavLink to="/to_do_zoo/timer">
                 {({ isActive }) => (
                     <ClockIcon className={isActive ? styles.activeIcon : styles.icon}/>
                 )}   
             </NavLink>
-            <NavLink to="/settings">
+            <NavLink to="/to_do_zoo/settings">
                 {({ isActive }) => (
                     <SettingsIcon className={isActive ? styles.activeIcon : styles.icon}/>
                 )} 
