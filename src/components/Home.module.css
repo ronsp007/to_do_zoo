@@ -2,14 +2,21 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 700px;
-    margin-bottom: 1%;
-    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+    height: 80vh;
+    margin-bottom: 9vh;
 }
 
-.livingroom{
-    height: 100%;
-    background-image: url("./assets/BackgroundHallway2.svg");
-    background-size: cover;
+.background{
+    position: relative;
+    min-height: 100vh;
+}
 
+.backgroundSVG {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
 }

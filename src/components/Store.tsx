@@ -17,7 +17,8 @@ const categoryLabels: Record<ItemType, string> = {
     nose: "Nose",
     tail: "Tail",
     hat: "Hat", 
-    neckwear: "Neckwear"
+    neckwear: "Neckwear",
+    background: "Background"
 };
 
 const nonRemovableCategories: (ItemType)[] = [

@@ -1,7 +1,6 @@
 .character {
-    position: absolute; top: 10% ;
-    height: 400px;
-    width: 300px;
+    position: relative; 
+    top:-350px;
 }
 
 .head {
