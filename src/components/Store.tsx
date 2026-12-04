@@ -61,7 +61,7 @@ function Store() {
                 </div>
             </div>
         </div>
-        <div className={generalStyles.pageContainer} style={{backgroundColor: 'rgb(255, 243, 209)'}}>
+        <div className={generalStyles.pageContainer} style={{backgroundColor: 'rgb(255, 243, 209)', borderColor:'rgb(255, 209, 94)'}}>
             <div className={styles.accessorycategory}>
                 {/* goes through categories and displays buttons at the top */}
                 {(Object.keys(categoryLabels) as ItemType[]).map((category) => (
