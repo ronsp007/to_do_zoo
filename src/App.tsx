@@ -49,7 +49,7 @@ function MainApp() {
               <Route path="/register" element={<Register/>} />
 
               <Route element={<Layout/>}>
-                <Route path="/home" element={<Home/>} />
+                <Route path="/to_do_zoo/home" element={<Home/>} />
                 <Route path="/store" element={<Store />} />
                 <Route path="/todo" element={<Todolist />} />
                 <Route path="/timer" element={<Timer />} />
