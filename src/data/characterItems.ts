@@ -283,6 +283,13 @@ export const items = [
             "type":"background",
             "price": 50,
             "colors": []
+        },
+        {
+            "id": 40,
+            "filename": "ChristmasBackground-1.svg",
+            "type":"background",
+            "price": 50,
+            "colors": []
         }
 
 

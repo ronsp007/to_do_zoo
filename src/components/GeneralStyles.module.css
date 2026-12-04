@@ -57,8 +57,6 @@
 }
 
 .coinbox {
-    width: 90%;
-    margin: 0 auto; 
     padding-top: 10px;
     grid-column: 3;
     justify-self: end;
