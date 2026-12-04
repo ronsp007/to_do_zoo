@@ -24,6 +24,10 @@ body {
     border-bottom-right-radius: 20px;
 }
 
+.items::-webkit-scrollbar {
+    display: none;
+}
+
 .storecategory button {
     background-color: white;
     border: 0;
