@@ -100,7 +100,7 @@ function Register(){
             />
             <div className={styles.buttonContainer}>
                 <div className={styles.backButton}>
-                    <button className={stylesLogin.loginButton} onClick={() => navigate("/")}>Back</button>
+                    <button className={stylesLogin.loginButton} onClick={() => navigate("/to_do_zoo/")}>Back</button>
                 </div>
                 <button className={stylesLogin.loginButton} type="submit"> Register</button>
             </div>
