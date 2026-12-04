@@ -10,7 +10,7 @@
     "lint": "prettier . --check && eslint .",
     "lint-fix": "prettier . --write && eslint . --fix",
     "preview": "vite preview",
-    "predeplay": "npm run build",
+    "predeploy": "npm run build",
     "deploy":"gh-pages -d dist"
   },
   "dependencies": {

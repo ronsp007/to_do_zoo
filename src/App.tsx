@@ -1,9 +1,5 @@
-import styles from './App.module.css';
-import FirebaseExample from './components/FirebaseExample';
 
-
-import { BrowserRouter, Routes, Route, Link } from "react-router"; // Om man importar från react-router, kör npm install react-router i terminal
-import { useState } from 'react';
+import { BrowserRouter, Routes, Route} from "react-router"; // Om man importar från react-router, kör npm install react-router i terminal
 
 import Store from './components/Store';
 import Todolist from './components/Todolist';
@@ -19,15 +15,10 @@ import Infobox from './components/Infobox';
 
 import { AuthProvider } from "./components/Signup/AuthContext.tsx";
 import { PlayerProvider } from './components/PlayerContext';
-import { usePlayer } from './components/PlayerContext.tsx';
-
-
 
 
 function App() {
   
-  
-
   return (
     <>
      <AuthProvider>
