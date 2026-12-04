@@ -1,17 +1,22 @@
 .wrapper {
-  position: fixed;
+  /*position: fixed;
   top: 65px;
-  left: 16px;
+  left: 10px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 8px;*/
 }
 
 .toggleButton {
-  width: 44px;
-  height: 44px;
+  position: fixed;
+  top: 20px;
+  left: 55px;
+  width: 10dvw;
+  height: 10dvw;
+  max-width: 50px;
+  max-height: 50px;
   border-radius: 50%;
   border: none;
   font-size: 20px;
@@ -21,6 +26,11 @@
 }
 
 .panel {
+  position: fixed;
+  top: 70px;                 /* avstånd från toppen */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -33,7 +43,7 @@
   max-height: 70dvh;
   overflow-y: auto;
   background-color: #FFDBDB;
-  border: 7px dashed #FF7B7B;
+  border: 5px dashed #FF7B7B;
 }
 
 .hidden {

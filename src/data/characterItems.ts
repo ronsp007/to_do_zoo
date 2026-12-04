@@ -269,6 +269,20 @@ export const items = [
             "type":"nose",
             "price": 50,
             "colors": [black]
+        },
+        {
+            "id": 38,
+            "filename": "BackgroundHallway.svg",
+            "type":"background",
+            "price": 50,
+            "colors": []
+        },
+        {
+            "id": 39,
+            "filename": "BackgroundHallway2.svg",
+            "type":"background",
+            "price": 50,
+            "colors": []
         }
 
 

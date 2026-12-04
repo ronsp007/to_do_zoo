@@ -1,4 +1,4 @@
-export type ItemType = | "head" | "body" | "eyes" | "ears" | "nose" | "tail" | "hat" | "neckwear";
+export type ItemType = | "head" | "body" | "eyes" | "ears" | "nose" | "tail" | "hat" | "neckwear" | "background";
 
 export interface CharacterItem {
     id: number;

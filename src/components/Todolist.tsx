@@ -42,7 +42,7 @@ function Todolist() {
         <>
         {/*header - with title, coins, etc*/}
         <header className={generalStyles.header}>
-            <h1> </h1>
+            <h1>To-Do List </h1>
             <div className={generalStyles.coinbox}>
                 <div className={generalStyles.coins}>
                     <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
@@ -52,8 +52,11 @@ function Todolist() {
         </header>
         
         {/*mainDivs*/}
-        <div className={styles.assets}> 
-            <div className={styles.mainDiv}>
+        <div> 
+            <div className={generalStyles.pageContainer} 
+                style={{backgroundColor: "#f4e9ed", 
+                borderColor: "#efacba",
+            }}>
                 {/*taskbar - with inputfield, add button, etc*/}
                 <div className={styles.addTaskBar}>
                     <input

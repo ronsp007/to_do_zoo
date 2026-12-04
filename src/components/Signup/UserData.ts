@@ -16,6 +16,7 @@ export function createDefaultPlayer(): Player {
                 tail: {itemId: null, color: 0},
                 hat: {itemId: null, color: 0}, 
                 neckwear:{itemId: null, color: 0}, 
+                background: {itemId: 38, color: 0}
             }
     };
 }
