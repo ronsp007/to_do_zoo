@@ -98,3 +98,14 @@
     margin: 10px;
     margin-left: 0px;
 }
+
+.pageContainer {
+    background-color: white;
+    width: 90%;
+    border-radius: 20px;
+    border: 5px dashed grey;
+    margin: 0 auto; 
+    height: 690px;
+    margin-bottom: 70px;
+    margin-top: 10px;
+}
