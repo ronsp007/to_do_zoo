@@ -1,7 +1,6 @@
 
 
 import { Link } from "react-router"; // Om man importar från react-router, kör npm install react-router i terminal
-import stylesGeneral from "./GeneralStyles.module.css";
 import styles from "./Login.module.css";
 
 
