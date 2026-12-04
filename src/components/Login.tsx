@@ -10,7 +10,7 @@ import styles from "./Login.module.css";
 export function LoginButtons(){
   return(
      <div className={styles.loginDiv}>
-              <Link to="/login">
+              <Link to="to_do_zoo/login">
                <button className={styles.loginButton}>Login</button>
               </Link>
               

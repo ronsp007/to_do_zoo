@@ -53,7 +53,7 @@ function MainApp() {
         <BackgroundMusic />
         <Infobox />
             <Routes>
-              <Route path="/" element ={<StartPage/>} />
+              <Route path="/to_do_zoo" element ={<StartPage/>} />
               <Route path="/login" element={<Login/>} />
               <Route path="/register" element={<Register/>} />
 
