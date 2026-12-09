@@ -5,35 +5,35 @@ import { useLocation } from 'react-router';
 
 {/*All info som visas i inforutan, en för varje sida med titel och text*/}
 const pageInfo: Record<string, { title: string; text: string }> = {
-  '/': {
+  '/to_do_zoo': {
     title: 'Welcome',
     text: 'Hello! and welcome to ToDoZoo. Log in or register to get started.',
   },
-  '/login': {
+  '/to_do_zoo/login': {
     title: 'Login',
     text: 'Log in with your email and password to continue.',
   },
-  '/register': {
+  '/to_do_zoo/register': {
     title: 'Register',
     text: 'Create an account to start managing your tasks and friends.',
   },
-  '/home': {
+  '/to_do_zoo/home': {
     title: 'Home',
     text: 'This is your homescreen where you can see your friends and all their wonderful accessories.',
   },
-  '/store': {
+  '/to_do_zoo/store': {
     title: 'Store',
     text: 'Here you can buy clothing items and change the appearance of your friend.',
   },
-  '/todo': {
+  '/to_do_zoo/todo': {
     title: 'ToDo list',
     text: 'In the ToDo list you can create, edit, and delete your tasks. You recieve coins for compleated tasks!',
   },
-  '/timer': {
+  '/to_do_zoo/timer': {
     title: 'Timer',
     text: "The count up timer rewards you with a coin for every minute you spend on a task. You can start and stop the timer as you wish. The count down timer lets you set a time limit for your task, and when the time is up, you will be rewarded with a coin. If you stop the count down timer early you will not be rewarded any coins.",
   },
-  '/settings': {
+  '/to_do_zoo/settings': {
     title: 'Settings',
     text: 'Here you can change your settings.',
   },
