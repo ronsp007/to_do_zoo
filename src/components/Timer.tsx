@@ -8,6 +8,7 @@ import generalStyles from './GeneralStyles.module.css';
 import coin from './assets/coin.svg';
 
 const pointSound = new Audio(`${import.meta.env.BASE_URL}Sounds/points.mp3`);
+const timePointModifier = 60000; // Adjust number of points earned per minute (60000 ms = 1 minute)
 
 function Timer() {
   const [newPoints, setNewPoints] =useState(0); //Senast intjänade poäng, används för att visa popup med poäng som tjänats in
@@ -39,12 +40,13 @@ function Timer() {
         if (watchType === 'countDown' && elapsedTime >= countdownTime) {
           
           setIsRunning(false);
+          const earned = Math.floor(elapsedTime / timePointModifier);
+          if (earned > 0) {
+            addCoins(earned);
+            triggerAnimation();
+            pointSound.play().catch((err: unknown) => console.error('Ljudfel:', err));
+          }
 
-          const earned = Math.floor(elapsedTime / 1000);
-          addCoins(earned);
-          triggerAnimation();
-          pointSound.play();
-          //setCurrency((prev) => prev + earned);
           setElapsedTime(0);
           setNewPoints(earned);
           setIsOpen(true);
@@ -84,12 +86,14 @@ function Timer() {
     }
     setIsRunning(false);
     if (watchType === 'countUp') {
-          const earned = Math.floor(elapsedTime / 1000);
-          addCoins(earned);
-          pointSound.play();
-          //setCurrency((prev) => prev + earned);
+          const earned = Math.floor(elapsedTime / timePointModifier);
+          if (earned > 0) {
+            addCoins(earned);
+            triggerAnimation();
+            pointSound.play().catch((err: unknown) => console.error('Ljudfel:', err));
+          }
           setNewPoints(earned);
-          triggerAnimation();
+
     }
     setElapsedTime(0);
   }
