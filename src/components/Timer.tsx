@@ -7,11 +7,11 @@ import { usePlayer } from './PlayerContext';
 import generalStyles from './GeneralStyles.module.css';
 import coin from './assets/coin.svg';
 
-const pointSound = new Audio('/Sounds/points.mp3');
+const pointSound = new Audio(`${import.meta.env.BASE_URL}Sounds/points.mp3`);
 
 function Timer() {
-  const [newPoints, setNewPoints] =useState(0);
-  const [isOpen, setIsOpen] = useState(false);
+  const [newPoints, setNewPoints] =useState(0); //Senast intjänade poäng, används för att visa popup med poäng som tjänats in
+  const [isOpen, setIsOpen] = useState(false); //Popup som visar poäng som tjänats in, visas när timern stoppas
 
   const {addCoins }= usePlayer();
   const [isRunning, setIsRunning] = useState(false); //Är timern igång eller inte
@@ -57,12 +57,11 @@ function Timer() {
         clearInterval(intervalIdRef.current);
       }
     };
-  }, [isRunning, watchType, countdownTime, elapsedTime]);
+  }, [isRunning, watchType, countdownTime, elapsedTime, addCoins]);
 
   function start() {
-    {
-      /*Sätter tid som gått till 0 startar timer/sätter referenspunkt till vad tiden var när timern startades*/
-    }
+    /*Sätter tid som gått till 0 startar timer/sätter referenspunkt till vad tiden var när timern startades*/
+   
     if (isRunning) {
       return; // Don't start if already running
     }
@@ -77,10 +76,9 @@ function Timer() {
   }
 
   function stop() {
-    {
-      /*Stoppa timern och uppdatera poängen om det är en upp räknande timer
+    /*Stoppa timern och uppdatera poängen om det är en upp räknande timer
       Stoppa timer utan att ge poäng om räknar ner*/
-    }
+ 
     if (!isRunning) {
       return;
     }
@@ -99,10 +97,9 @@ function Timer() {
   
 
   function formatTime(ms: number) {
-    {
-      /*Omvandlar millisekunder till timmar, minuter och sekunder
+    /*Omvandlar millisekunder till timmar, minuter och sekunder
       returnerar i tiden i klockformat hh:mm:ss*/
-    }
+
     const hours = Math.floor(ms / (1000 * 60 * 60));
     const minutes = Math.floor((ms / (1000 * 60)) % 60);
     const seconds = Math.floor((ms / 1000) % 60);
@@ -114,10 +111,8 @@ function Timer() {
     return `${hh}:${mm}:${ss}`;
   }
 
-  let displayTime: number;
-  {
-    /*Räknar ut tiden som ska visas på klockan*/
-  }
+  /*Räknar ut tiden som ska visas på klockan*/
+  let displayTime: number;    
   if (watchType === 'countDown') {
     displayTime = Math.max(countdownTime - elapsedTime, 0);
   } else {
@@ -125,9 +120,7 @@ function Timer() {
   }
 
   function handleStartStorp() {
-    {
-      /*Hanterar start och stopp av timern när det görs av en och samma knapp*/
-    }
+    /*Hanterar start och stopp av timern när det görs av en och samma knapp*/
     if (isRunning) {
       stop();
       setIsOpen(true);
@@ -137,12 +130,14 @@ function Timer() {
       setNewPoints(0);
     }
   }
+
   const totalseconds = Math.floor(countdownTime / 1000);
   const inputHours = Math.floor(totalseconds / 3600);
   const inputMinutes = Math.floor((totalseconds % 3600) / 60);
   const inputSeconds = totalseconds % 60;
 
   function updateCountdownTime(h: number, m: number, s: number) {
+    /**/
     const total = Math.max(0, h * 3600 + m * 60 + s);
     setCountdownTime(total * 1000);
   }
@@ -185,7 +180,7 @@ function Timer() {
             <time>{formatTime(displayTime)}</time>
           </section>
 
-          {/*Test input för att ändra timerns tid*/}
+          {/*Tidsinmatning för nedräkning*/}
           {watchType === 'countDown' && (
             <fieldset className={styles.timeInputs}>
               <input
@@ -248,13 +243,14 @@ function Timer() {
             </button>
           </nav>
 
+        {/*Start/Stop knapp*/}
         <button onClick={handleStartStorp} className={styles.focusButton}>
           {isRunning ? 'Done' : 'Start'}
         </button>
 
         </section>
 
-        {/*Foucus knappen*/}
+        
 
       </main>
     </>
