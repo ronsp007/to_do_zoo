@@ -22,7 +22,7 @@ body {
     gap: 8px; 
     padding-bottom: 1vh;
     margin-top: 1vh;
-    margin-bottom: 1vh;
+    margin-bottom: 2vh;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, auto);
