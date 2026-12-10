@@ -109,7 +109,7 @@ export default defineConfig([
         {
           '**/main.tsx': 'CAMEL_CASE',
           'src/**/!(main).tsx': 'PASCAL_CASE',
-          '**/*.ts': 'CAMEL_CASE'
+          '**/(!.d).*.ts': 'CAMEL_CASE'
         },
         { ignoreMiddleExtensions: true }
       ],
