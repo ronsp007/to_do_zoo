@@ -160,7 +160,10 @@ function Timer() {
       </div>
 
       {/*Main innehåller vita rutan och focusknappen, section är den vita rutan*/}
-      <main className={styles.container}>
+      <main
+        className={generalStyles.pageContainer}
+        style={{ backgroundColor: '#eaeafb', borderColor: '#aeaeed' }}
+      >
         <section className={styles.timer}>
           {/*<h1 className={styles.timerHeader}>Timer</h1>*/}
 
