@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { LoginButtons } from './Login';
 import { usePlayer } from './PlayerContext';
 import styles from './Settings.module.css';
-import { useAuth } from './Signup/AuthContext';
+import { useAuth } from './signup/UseUser';
 
 export default function Settings() {
   const { user, logout } = useAuth();
@@ -27,16 +27,19 @@ export default function Settings() {
     }
 
     await logout();
-    navigate('/to_do_zoo/');
+    void navigate('/to_do_zoo/');
   }
 
   return (
     <div className={styles.container}>
       <div className={styles.timer}>
-        <h1 className={styles.header}>Keep up the work {user?.displayName}!</h1>
+        <h1 className={styles.header}>Keep up the work {user.displayName}!</h1>
         <p className={styles.text}>Email: {user.email}</p>
         <p className={styles.text}>Number of tasks done: {player.numberOfTasksDone}</p>
-        <button className={styles.standardButton} onClick={handleButtonClick}>
+        <button
+          className={styles.standardButton}
+          onClick={() => void handleButtonClick()}
+        >
           Logout
         </button>
       </div>

@@ -11,12 +11,12 @@ import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { ref, set } from 'firebase/database';
 import type React from 'react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import { auth, db } from '../../firebase';
 import stylesGeneral from '../GeneralStyles.module.css';
 import stylesLogin from '../Login.module.css';
-import styles from './Auth_styles.module.css';
+import styles from './AuthStyles.module.css';
 import { createDefaultUserData } from './UserData';
 
 function Register() {
@@ -46,15 +46,12 @@ function Register() {
           displayName: username
         }
       );
-      console.log('User created: ', userCredential.user);
 
       const newUser = createDefaultUserData(email, username);
 
       await set(ref(db, 'users/' + userCredential.user.uid), newUser);
-      navigate('/to_do_zoo/home');
+      void navigate('/to_do_zoo/home');
     } catch (error) {
-      console.log('Fel!  ', error);
-
       if (error instanceof FirebaseError) {
         setErrorMessage(getFirebaseErrorMessage(error.code));
       }
@@ -69,7 +66,12 @@ function Register() {
         <div>
           <h1 className={stylesLogin.header}>Register</h1>
         </div>
-        <form className={styles.formContainer} onSubmit={handleRegister}>
+        <form
+          className={styles.formContainer}
+          onSubmit={(e) => {
+            void handleRegister(e);
+          }}
+        >
           <input
             className={styles.inputStyling}
             type="email"
@@ -94,12 +96,9 @@ function Register() {
           />
           <div className={styles.buttonContainer}>
             <div className={styles.backButton}>
-              <button
-                className={stylesLogin.loginButton}
-                onClick={() => navigate('/to_do_zoo/')}
-              >
-                Back
-              </button>
+              <Link to="/to_do_zoo/">
+                <button className={stylesLogin.loginButton}>Back</button>
+              </Link>
             </div>
             <button className={stylesLogin.loginButton} type="submit">
               {' '}
