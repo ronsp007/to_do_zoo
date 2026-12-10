@@ -1,44 +1,41 @@
-
-
 .loginButton {
-    justify-content: space-around;
-    background-color: rgb(227, 231, 231);
-    font-size: 1rem;
-    font-weight: bold;
-    padding: 10px 10px;
-    border: none;
-    border-radius: 10px;
-    color: black;
-    background-color: #C5DDED; /* ljusare = ej vald */
-    max-width: 30dvw;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-
+  justify-content: space-around;
+  background-color: rgb(227, 231, 231);
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 10px 10px;
+  border: none;
+  border-radius: 10px;
+  color: black;
+  background-color: #c5dded; /* ljusare = ej vald */
+  max-width: 30dvw;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .pageContainer {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: white;
-    width: 90%;
-    border-radius: 20px;
-    border: 5px dashed grey;
-    margin: auto; 
-    height: 80vh;
-    margin-bottom: 8vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  width: 90%;
+  border-radius: 20px;
+  border: 5px dashed grey;
+  margin: auto;
+  height: 80vh;
+  margin-bottom: 8vh;
 }
 
-.loginDiv{
-    display: flex;
-    width: 50%;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 10%;
+.loginDiv {
+  display: flex;
+  width: 50%;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10%;
 }
 
 .header {
-    font-family: 'Coiny', sans-serif;
-    justify-content: center;
+  font-family: 'Coiny', sans-serif;
+  justify-content: center;
 }

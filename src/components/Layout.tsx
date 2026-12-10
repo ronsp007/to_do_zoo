@@ -1,15 +1,15 @@
-import NavBar from "./NavBar";
-import { Outlet } from "react-router";
+import { Outlet } from 'react-router';
+
+import NavBar from './NavBar';
 
 export default function Layout() {
+  return (
+    <>
+      <NavBar />
 
-    return (
-        <>
-            <NavBar/>
-            
-            <main>
-                <Outlet/>
-            </main>
-         </>
-    );
+      <main>
+        <Outlet />
+      </main>
+    </>
+  );
 }

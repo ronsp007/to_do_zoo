@@ -24,7 +24,7 @@
 
 .panel {
   position: fixed;
-  top: 70px;                 /* avstånd från toppen */
+  top: 70px; /* avstånd från toppen */
   left: 50%;
   transform: translateX(-50%);
   z-index: 999;
@@ -39,7 +39,6 @@
   align-items: center;
   background-color: white;
   border: 5px dashed #7b5cff;
-
 }
 
 .hidden {

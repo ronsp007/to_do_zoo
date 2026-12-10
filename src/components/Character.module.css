@@ -1,52 +1,52 @@
 .character {
-    position: relative; 
-    top:-350px;
+  position: relative;
+  top: -350px;
 }
 
 .head {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 285px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 285px;
 }
 
 .body {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 430px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 430px;
 }
 
 .eyes {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 315px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 315px;
 }
 
 .ears {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 270px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 270px;
 }
 
 .nose {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 310px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 310px;
 }
 
 .tail {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 430px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 430px;
 }
 
 .hat {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 190px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 190px;
 }
 
 .neckwear {
-    position: absolute;
-    transform: translateX(-50%);
-    top: 430px;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 430px;
 }

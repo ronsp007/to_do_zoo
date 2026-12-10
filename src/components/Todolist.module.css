@@ -1,20 +1,19 @@
 /*imports*/
 @import url('https://fonts.googleapis.com/css?family=Imprima');
 
-
 /*main divs*/
 .mainDiv {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content:top;
+  justify-content: top;
   box-sizing: border-box;
   width: 90vw;
   max-width: 420px;
   height: 73dvh;
   padding: 16px;
   border-radius: 20px;
-  background-image: url("./assets/ToDoList.svg");
+  background-image: url('./assets/ToDoList.svg');
   background-repeat: no-repeat;
   background-size: 57dvh;
 }
@@ -41,7 +40,7 @@
 }
 .addButton {
   flex: 2;
-  background-color: #AEAEED;
+  background-color: #aeaeed;
   border: 0;
   width: 75;
   height: 40px;
@@ -54,7 +53,7 @@
 }
 
 /*list*/
-.ul{
+.ul {
   padding: 8px;
   height: 82%;
   overflow-y: auto;
@@ -74,13 +73,12 @@
   font-family: 'Imprima';
   margin: 0 auto;
   margin-bottom: 20px;
-  
 }
 .checkbox {
   flex: 0;
   padding: 0px;
   color: black;
-  accent-color: #AFE8BA;
+  accent-color: #afe8ba;
   margin: 0;
 }
 .checkbox:checked {
@@ -96,7 +94,7 @@
 }
 .deleteButton {
   flex: 3;
-  background-color: #EFACBA;
+  background-color: #efacba;
   border: 0;
   max-width: 35px;
   height: 30px;
@@ -107,23 +105,3 @@
   font-size: 20px;
   box-shadow: 0px 6px 7px rgba(0, 0, 0, 0.1);
 }
-
-/*
-.assets {
-  position: relative;
-  width: 393px;
-  height: 852px;
-  z-index: 0;
-  padding: 10px;
- 
-  display: flex;
-  flex-direction: column;
-  margin-top: 50px;
-  align-items: center;
-  min-height: 93dvh;
-  box-sizing: border-box;
-  padding: 0 10px;
-  gap: 16px;
-  padding-bottom: 10px;
-}
-*/

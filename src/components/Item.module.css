@@ -1,65 +1,65 @@
 @import url('https://fonts.googleapis.com/css?family=Imprima');
 
 .purchase {
-    background-color: #AEAEED;
-    border-radius: 15px;
-    margin: 10px;
-    border: 0;
-    padding: 10px;
-    margin-left: auto;
-    margin-right: 20px;
-    font-family: 'Imprima';
-    font-size: 15px;
+  background-color: #aeaeed;
+  border-radius: 15px;
+  margin: 10px;
+  border: 0;
+  padding: 10px;
+  margin-left: auto;
+  margin-right: 20px;
+  font-family: 'Imprima';
+  font-size: 15px;
 }
 
 .unable {
-    background-color: #c0c0c0;
-    border-radius: 15px;
-    margin: 10px;
-    border: 0;
-    padding: 10px;
-    margin-left: auto;
-    margin-right: 20px;
-    font-family: 'Imprima';
-    font-size: 15px;
+  background-color: #c0c0c0;
+  border-radius: 15px;
+  margin: 10px;
+  border: 0;
+  padding: 10px;
+  margin-left: auto;
+  margin-right: 20px;
+  font-family: 'Imprima';
+  font-size: 15px;
 }
 
 .image {
-    width: 50px;
-    height: 50px;
-    padding: 5%;
-    padding-top: 20px;
-    padding-bottom: 20px;
+  width: 50px;
+  height: 50px;
+  padding: 5%;
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .itembox {
-    background-color: white;
-    border-radius: 20px;
-    width: 90%;
-    margin: 0 auto; 
-    display: flex;
-    direction: ltr;
-    align-items: center;
-    margin-bottom: 5px;
+  background-color: white;
+  border-radius: 20px;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  direction: ltr;
+  align-items: center;
+  margin-bottom: 5px;
 }
 
 .equipped {
-    border: 3px solid rgb(0, 225, 30);  
-    background-color:rgb(188, 255, 188);
+  border: 3px solid rgb(0, 225, 30);
+  background-color: rgb(188, 255, 188);
 }
 
 .equipped button {
-    background-color:#4141d9;
-    color: white;
+  background-color: #4141d9;
+  color: white;
 }
 
 .owned {
-    border: 3px solid rgb(215, 215, 215);
-    background-color: rgb(188, 255, 188);
+  border: 3px solid rgb(215, 215, 215);
+  background-color: rgb(188, 255, 188);
 }
 
 .notOwned {
-    border: 3px solid rgb(215, 215, 215);
+  border: 3px solid rgb(215, 215, 215);
 }
 
 .colorbuttons {

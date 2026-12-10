@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 
-import styles from './Timer.module.css';
-
-import { usePlayer } from './PlayerContext';
-
-import generalStyles from './GeneralStyles.module.css';
 import coin from './assets/coin.svg';
+import generalStyles from './GeneralStyles.module.css';
+import { usePlayer } from './PlayerContext';
+import styles from './Timer.module.css';
 
 const pointSound = new Audio(`${import.meta.env.BASE_URL}Sounds/points.mp3`);
 const timePointModifier = 60000; // Adjust number of points earned per minute (60000 ms = 1 minute)
 
 function Timer() {
-  const [newPoints, setNewPoints] =useState(0); //Senast intjänade poäng, används för att visa popup med poäng som tjänats in
+  const [newPoints, setNewPoints] = useState(0); //Senast intjänade poäng, används för att visa popup med poäng som tjänats in
   const [isOpen, setIsOpen] = useState(false); //Popup som visar poäng som tjänats in, visas när timern stoppas
 
-  const {addCoins }= usePlayer();
+  const { addCoins } = usePlayer();
   const [isRunning, setIsRunning] = useState(false); //Är timern igång eller inte
   const [elapsedTime, setElapsedTime] = useState(0); //Tid som gått sedan timern startades
   const intervalIdRef = useRef<number | null>(null); //Referens till intervallet som körs för att uppdatera tiden
@@ -22,9 +20,15 @@ function Timer() {
   const [watchType, setWatchType] = useState('countUp'); //Typ av timer, antingen "countUp" eller "countDown"
   const [countdownTime, setCountdownTime] = useState(500); //Tid som timern ska räkna ner från, i millisekunder
 
-
-  
-
+  // for animating coins, trigger button in Item
+  const { player } = usePlayer();
+  const [animate, setAnimate] = useState(false);
+  function triggerAnimation() {
+    setAnimate(true);
+    setTimeout(() => {
+      setAnimate(false);
+    }, 500);
+  }
 
   useEffect(() => {
     {
@@ -38,7 +42,6 @@ function Timer() {
         setElapsedTime(elapsed);
 
         if (watchType === 'countDown' && elapsedTime >= countdownTime) {
-          
           setIsRunning(false);
           const earned = Math.floor(elapsedTime / timePointModifier);
           if (earned > 0) {
@@ -63,7 +66,7 @@ function Timer() {
 
   function start() {
     /*Sätter tid som gått till 0 startar timer/sätter referenspunkt till vad tiden var när timern startades*/
-   
+
     if (isRunning) {
       return; // Don't start if already running
     }
@@ -80,25 +83,22 @@ function Timer() {
   function stop() {
     /*Stoppa timern och uppdatera poängen om det är en upp räknande timer
       Stoppa timer utan att ge poäng om räknar ner*/
- 
+
     if (!isRunning) {
       return;
     }
     setIsRunning(false);
     if (watchType === 'countUp') {
-          const earned = Math.floor(elapsedTime / timePointModifier);
-          if (earned > 0) {
-            addCoins(earned);
-            triggerAnimation();
-            pointSound.play().catch((err: unknown) => console.error('Ljudfel:', err));
-          }
-          setNewPoints(earned);
-
+      const earned = Math.floor(elapsedTime / timePointModifier);
+      if (earned > 0) {
+        addCoins(earned);
+        triggerAnimation();
+        pointSound.play().catch((err: unknown) => console.error('Ljudfel:', err));
+      }
+      setNewPoints(earned);
     }
     setElapsedTime(0);
   }
-
-  
 
   function formatTime(ms: number) {
     /*Omvandlar millisekunder till timmar, minuter och sekunder
@@ -116,7 +116,7 @@ function Timer() {
   }
 
   /*Räknar ut tiden som ska visas på klockan*/
-  let displayTime: number;    
+  let displayTime: number;
   if (watchType === 'countDown') {
     displayTime = Math.max(countdownTime - elapsedTime, 0);
   } else {
@@ -146,28 +146,18 @@ function Timer() {
     setCountdownTime(total * 1000);
   }
 
-  // for animating coins, trigger button in Item
-  const { player } = usePlayer();
-    const [animate, setAnimate] = useState(false);
-    function triggerAnimation() {
-        setAnimate(true);
-        setTimeout(() => {
-            setAnimate(false);
-        }, 500);
-    }
-
   return (
     <>
       {/*Allt ovantför vita rutan*/}
-        <div className={generalStyles.header}>
-            <h1>Timer</h1>
-            <div className={generalStyles.coinbox}>
-                <div className={generalStyles.coins}>
-                    <img src={coin} alt="coin" className={animate ? generalStyles.animate : ""}/>
-                    <h2>{player.coins}</h2>
-                </div>
-            </div>
+      <div className={generalStyles.header}>
+        <h1>Timer</h1>
+        <div className={generalStyles.coinbox}>
+          <div className={generalStyles.coins}>
+            <img src={coin} alt="coin" className={animate ? generalStyles.animate : ''} />
+            <h2>{player.coins}</h2>
+          </div>
         </div>
+      </div>
 
       {/*Main innehåller vita rutan och focusknappen, section är den vita rutan*/}
       <main className={styles.container}>
@@ -175,8 +165,8 @@ function Timer() {
           {/*<h1 className={styles.timerHeader}>Timer</h1>*/}
 
           {/*Popup for currency earned*/}
-          <div className ={styles.pointsPopup}> 
-            {isOpen && (<div>You made {newPoints} gold coins!</div>)}
+          <div className={styles.pointsPopup}>
+            {isOpen && <div>You made {newPoints} gold coins!</div>}
           </div>
 
           {/*Klockan där tiden visas*/}
@@ -225,7 +215,10 @@ function Timer() {
           {/*Knappar för att ändra timertyp, upp eller ner*/}
           <nav className={styles.watchTypeSelector}>
             <button
-              onClick={() => {setWatchType('countUp'); setIsOpen(false);}}
+              onClick={() => {
+                setWatchType('countUp');
+                setIsOpen(false);
+              }}
               className={`${styles.watchTypeButton} ${
                 watchType === 'countUp' ? styles.selected : ''
               }`}
@@ -237,7 +230,6 @@ function Timer() {
                 setWatchType('countDown');
                 setCountdownTime(0);
                 setIsOpen(false);
-                
               }}
               className={`${styles.watchTypeButton} ${
                 watchType === 'countDown' ? styles.selected : ''
@@ -247,15 +239,11 @@ function Timer() {
             </button>
           </nav>
 
-        {/*Start/Stop knapp*/}
-        <button onClick={handleStartStorp} className={styles.focusButton}>
-          {isRunning ? 'Done' : 'Start'}
-        </button>
-
+          {/*Start/Stop knapp*/}
+          <button onClick={handleStartStorp} className={styles.focusButton}>
+            {isRunning ? 'Done' : 'Start'}
+          </button>
         </section>
-
-        
-
       </main>
     </>
   );

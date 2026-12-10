@@ -1,53 +1,53 @@
 @import url('https://fonts.googleapis.com/css?family=Imprima');
 
 body {
-    background-color: rgb(197, 221, 237);
+  background-color: rgb(197, 221, 237);
 }
 
-.items { 
-    overflow-y: auto;
-    height: 64vh;
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
+.items {
+  overflow-y: auto;
+  height: 64vh;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
 .items::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .accessorycategory {
-    width: 90%;
-    margin: 0 auto; 
-    display: flex;
-    gap: 8px; 
-    padding-bottom: 1vh;
-    margin-top: 1vh;
-    margin-bottom: 2vh;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, auto);
-    height: 12vh;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  padding-bottom: 1vh;
+  margin-top: 1vh;
+  margin-bottom: 2vh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, auto);
+  height: 12vh;
 }
 
 .accessorycategory button {
-    background-color:#AEAEED;
-    border: 0;
-    border-radius: 15px;
-    padding: 8px;
-    font-family: 'Imprima';
-    font-size: 15px;
+  background-color: #aeaeed;
+  border: 0;
+  border-radius: 15px;
+  padding: 8px;
+  font-family: 'Imprima';
+  font-size: 15px;
 }
 
 .accessorycategory button.active {
-    background-color:#4141d9;
-    color: white;
+  background-color: #4141d9;
+  color: white;
 }
 
 .remove {
-    background-color:#c0c0c0;
-    border: 0;
-    border-radius: 10px;
-    padding: 8px;
-    font-family: 'Imprima';
-    font-size: 15px;
+  background-color: #c0c0c0;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px;
+  font-family: 'Imprima';
+  font-size: 15px;
 }

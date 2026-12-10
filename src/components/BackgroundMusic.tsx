@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import styles from './BackgroundMusic.module.css';
 
 const base = import.meta.env.BASE_URL;
@@ -6,7 +7,7 @@ const base = import.meta.env.BASE_URL;
 const tracks = [
   { name: 'Christmas', src: `${base}Sounds/xmas.wav` },
   { name: 'Elevator', src: `${base}Sounds/elevator.wav` },
-  { name: 'Waves', src: `${base}Sounds/ocean.mp3` },
+  { name: 'Waves', src: `${base}Sounds/ocean.mp3` }
 ];
 
 function BackgroundMusic() {
