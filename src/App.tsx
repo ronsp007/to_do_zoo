@@ -45,15 +45,15 @@ function MainApp() {
         <Infobox />
             <Routes>
               <Route path="/to_do_zoo/" element ={<StartPage/>} />
-              <Route path="/login" element={<Login/>} />
-              <Route path="/register" element={<Register/>} />
+              <Route path="/to_do_zoo/login" element={<Login/>} />
+              <Route path="/to_do_zoo/register" element={<Register/>} />
 
               <Route element={<Layout/>}>
                 <Route path="/to_do_zoo/home" element={<Home/>} />
-                <Route path="/store" element={<Store />} />
-                <Route path="/todo" element={<Todolist />} />
-                <Route path="/timer" element={<Timer />} />
-                <Route path="/settings" element={<Settings />} />
+                <Route path="/to_do_zoo/store" element={<Store />} />
+                <Route path="/to_do_zoo/todo" element={<Todolist />} />
+                <Route path="/to_do_zoo/timer" element={<Timer />} />
+                <Route path="/to_do_zoo/settings" element={<Settings />} />
               </Route>
             </Routes>
         </BrowserRouter>

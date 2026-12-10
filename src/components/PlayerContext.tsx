@@ -78,6 +78,12 @@ export function PlayerProvider({ children, }: { children: React.ReactNode; }) {
                         //ger default värderna så att alla variabler finns med till spelaren lokalt 
                         ...createDefaultPlayer(), //för att säkerställa att gamla användare får med nya variabler.
                         ...data, //skriver över informationen som finns med det som är sparat på databasen
+                        
+                        equipped : {
+                            ...createDefaultPlayer().equipped,
+                            ...data.equipped,
+                        },
+                   
                     });
                 }
                 setLoadedUserId(user.uid); //sparar vilken användardata som är laddad

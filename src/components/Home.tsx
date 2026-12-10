@@ -21,15 +21,16 @@ const svgComponents = import.meta.glob(
 
 export default function Home(){
   const { player } = usePlayer();
-
+    
   // imports the image as an svg component
+  console.log("test ", player.equipped)
   const equipped = player.equipped["background"];
   const item = items.find(item => item.id === equipped.itemId);
   const SvgComponent = item ? svgComponents[`./assets/${item.filename}`] as SvgComponentType : undefined;
-
+    
     return(
        <div>
-        {SvgComponent && <SvgComponent className={styles.backgroundSVG}/>}
+         {SvgComponent && <SvgComponent className={styles.backgroundSVG}/>}
         <div className={generalStyles.header}>
             <h1>Home</h1>
             <div className={generalStyles.coinbox}>

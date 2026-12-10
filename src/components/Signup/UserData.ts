@@ -1,3 +1,6 @@
+/**
+ * Standardvärden för Player och användardata  
+ */
 
 import type {Player} from "../PlayerContext";
 
