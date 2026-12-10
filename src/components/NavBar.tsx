@@ -4,9 +4,9 @@ import styles from './NavBar.module.css';
 import {NavLink} from 'react-router';
 import HomeIcon from './assets/iconHome.svg?react';
 import ClosetIcon from './assets/iconCloset.svg?react';
-import ListIcon from './assets/Listicon.svg?react';
+import ListIcon from './assets/iconList.svg?react';
 import ClockIcon from './assets/iconClock.svg?react';
-import SettingsIcon from './assets/Settingswheel.svg?react';
+import SettingsIcon from './assets/iconSettings.svg?react';
 
 export default function NavBar(){
 
