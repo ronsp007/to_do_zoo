@@ -22,7 +22,7 @@ export default function NavBar() {
       </NavLink>{' '}
       <NavLink to="/to_do_zoo/home">
         {({ isActive }) => (
-          <HomeIcon className={isActive ? styles.activeIconHome : styles.iconHome} />
+          <HomeIcon className={isActive ? styles.activeIcon : styles.icon} />
         )}
       </NavLink>{' '}
       <NavLink to="/to_do_zoo/timer">

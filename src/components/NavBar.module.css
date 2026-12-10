@@ -24,22 +24,11 @@ nav img {
 .icon {
   width: 100%;
   height: 100%;
-  color: white;
+  color: rgb(252, 248, 248);
 }
 
 .activeIcon {
   width: 100%;
   height: 100%;
-  color: #aeaeed;
-}
-
-.iconHome {
-  width: 110%;
-  height: 110%;
-  color: white;
-}
-.activeIconHome {
-  width: 110%;
-  height: 110%;
   color: #aeaeed;
 }
