@@ -15,7 +15,7 @@ export const items = [
     id: 1,
     filename: 'hatCrown.svg',
     type: 'hat',
-    price: 100,
+    price: 500,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
@@ -29,14 +29,14 @@ export const items = [
     id: 3,
     filename: 'hatTop.svg',
     type: 'hat',
-    price: 50,
+    price: 200,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
     id: 4,
     filename: 'hatSanta.svg',
     type: 'hat',
-    price: 50,
+    price: 200,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
@@ -155,21 +155,21 @@ export const items = [
     id: 21,
     filename: 'neckwearScarf.svg',
     type: 'neckwear',
-    price: 50,
+    price: 200,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
     id: 22,
     filename: 'hatCap.svg',
     type: 'hat',
-    price: 50,
+    price: 100,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
     id: 23,
     filename: 'hatParty.svg',
     type: 'hat',
-    price: 50,
+    price: 200,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
@@ -246,7 +246,7 @@ export const items = [
     id: 34,
     filename: 'neckwearHeart.svg',
     type: 'neckwear',
-    price: 50,
+    price: 500,
     colors: [yellow, green, blue, purple, pink, red]
   },
   {
@@ -274,21 +274,21 @@ export const items = [
     id: 38,
     filename: 'BackgroundHallway.svg',
     type: 'background',
-    price: 50,
+    price: 1000,
     colors: []
   },
   {
     id: 39,
     filename: 'BackgroundHallway2.svg',
     type: 'background',
-    price: 50,
+    price: 1000,
     colors: []
   },
   {
     id: 40,
     filename: 'ChristmasBackground-1.svg',
     type: 'background',
-    price: 50,
+    price: 2000,
     colors: []
   }
 ];
